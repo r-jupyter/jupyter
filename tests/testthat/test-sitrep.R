@@ -1,7 +1,7 @@
 test_that("jupyter_sitrep() outside a kernel", {
   local_versions()
   local_mocked_bindings(jupyter_features = function(installed) {
-    builtin_features()
+    core_features()
   })
   status <- jupyter_sitrep()
   expect_snapshot(print(status))
@@ -13,7 +13,7 @@ test_that("jupyter_sitrep() outside a kernel", {
 test_that("jupyter_sitrep() says what is missing, and how to install it", {
   local_versions()
   local_mocked_bindings(jupyter_features = function(installed) {
-    builtin_features()
+    core_features()
   })
   kernel <- hera::local_mock_kernel()
   expect_snapshot(jupyter_sitrep())
@@ -41,7 +41,7 @@ test_that("missing packages are installed with pak", {
 test_that("in a notebook, the sitrep is HTML", {
   local_versions()
   local_mocked_bindings(jupyter_features = function(installed) {
-    builtin_features()
+    core_features()
   })
   kernel <- hera::local_mock_kernel()
   announce(
@@ -56,7 +56,7 @@ test_that("in a notebook, the sitrep is HTML", {
 
 test_that("a subset of the sitrep's columns is a data frame", {
   local_mocked_bindings(jupyter_features = function(installed) {
-    builtin_features()
+    core_features()
   })
   status <- jupyter_sitrep()
   expect_true(is_report(status[1:2, ]))

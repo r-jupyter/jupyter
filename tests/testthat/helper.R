@@ -30,3 +30,26 @@ feature <- function(...) {
   )
   do.call(new_features, utils::modifyList(defaults, list(...)))
 }
+
+# The core features: the kernel's, which jupyter declares, and those the
+# core packages declare in their DESCRIPTION.
+core_features <- function() {
+  rbind(
+    builtin_features(),
+    new_features(
+      feature = c("Notifications", "Status bar"),
+      package = c("jupyter.notifications", "jupyter.statusbar"),
+      capability = c("r-jupyter.notifications", "r-jupyter.statusbar"),
+      protocols = c("1", "1"),
+      extension = c("jupyterlab-r-notifications", "jupyterlab-r-statusbar")
+    )
+  )
+}
+
+# The core features, whatever the installed core packages declare.
+local_core_features <- function(.env = parent.frame()) {
+  local_mocked_bindings(
+    jupyter_features = function(installed = FALSE) core_features(),
+    .env = .env
+  )
+}

@@ -41,26 +41,18 @@ new_features <- function(
 }
 
 # The features that jupyter declares: those of the kernel itself, which no
-# R package provides, and those of the core packages until they declare
-# them. A declaration by a package replaces these.
+# R package provides. Packages declare theirs, with the Config/jupyter/*
+# fields of their DESCRIPTION; a package's declaration replaces one here.
 #
 # jupyter.htmlwidgets joins jupyter, as a core package with its feature,
 # once it implements its new design (r-jupyter/roadmap#14).
 builtin_features <- function() {
   new_features(
-    feature = c("Errors", "Notifications", "Status bar"),
-    package = c(NA, "jupyter.notifications", "jupyter.statusbar"),
-    capability = c(
-      "r-jupyter.errors",
-      "r-jupyter.notifications",
-      "r-jupyter.statusbar"
-    ),
-    protocols = c("1", "1", "1"),
-    extension = c(
-      "jupyterlab-r-errors",
-      "jupyterlab-r-notifications",
-      "jupyterlab-r-statusbar"
-    )
+    feature = "Errors",
+    package = NA_character_,
+    capability = "r-jupyter.errors",
+    protocols = "1",
+    extension = "jupyterlab-r-errors"
   )
 }
 

@@ -7,6 +7,7 @@ test_that("the startup message lists the attached packages", {
 
 test_that("the startup message says what works in a notebook", {
   local_versions()
+  local_core_features()
   kernel <- hera::local_mock_kernel()
   expect_snapshot(print(new_startup(character())))
 
@@ -34,6 +35,7 @@ test_that("text rules are no wider than 80 columns", {
 
 test_that("in a notebook, the startup message is HTML", {
   local_versions()
+  local_core_features()
   local_mocked_bindings(peacock_uri = function() "data:image/svg+xml,peacock")
   kernel <- hera::local_mock_kernel()
   announce(kernel, "r-jupyter.notifications" = list(protocols = 1L))

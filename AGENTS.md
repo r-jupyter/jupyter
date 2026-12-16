@@ -48,9 +48,9 @@ checks it.
 - Features work by protocol, not by version: a feature works when a
   frontend announces a version of its protocol that R speaks. Versions are
   shown, never compared.
-- Packages declare their features. `builtin_features()` holds only the
-  kernel's own features, and those of core packages that don't declare
-  theirs yet: remove an entry once its package declares it.
+- Packages declare their features, with the `Config/jupyter/*` fields of
+  their DESCRIPTION. `builtin_features()` holds only the kernel's own
+  features, which no R package provides: Errors.
 - `library(jupyter)` reads only the core packages' DESCRIPTION files.
   Reading every installed package is for `jupyter_sitrep()`.
 - Without a kernel, or before any frontend announced, nothing is reported
