@@ -77,10 +77,11 @@ html_icon <- function(kind) {
   )
 }
 
-# A package and its version, kept on one line.
+# A package and its version, kept on one line: JupyterLab lets code wrap,
+# so the code and the space after it are kept from breaking too.
 html_package <- function(package, version) {
   sprintf(
-    "<span style=\"white-space: nowrap;\"><code>%s</code> %s</span>",
+    "<span style=\"white-space: nowrap;\"><code style=\"white-space: nowrap;\">%s</code>&nbsp;%s</span>",
     html_escape(package),
     ifelse(is.na(version), "not installed", html_escape(version))
   )
@@ -154,9 +155,10 @@ peacock_uri <- function() {
   the$peacock
 }
 
-html_peacock <- function(size = "3.6em") {
+# As tall as four lines of the report, whose lines are 1.6em high.
+html_peacock <- function(size = "6.4em") {
   sprintf(
-    "<img src=\"%s\" alt=\"r-jupyter\" width=\"56\" height=\"56\" style=\"width: %s; height: %s; flex: none;\">",
+    "<img src=\"%s\" alt=\"r-jupyter\" width=\"83\" height=\"83\" style=\"width: %s; height: %s; flex: none;\">",
     peacock_uri(),
     size,
     size
