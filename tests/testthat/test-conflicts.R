@@ -1,6 +1,10 @@
 test_that("jupyter_conflicts() finds functions masked by other packages", {
   withr::local_package("hera")
-  attach(list(display = function(...) NULL), name = "package:other", warn.conflicts = FALSE)
+  attach(
+    list(display = function(...) NULL),
+    name = "package:other",
+    warn.conflicts = FALSE
+  )
   withr::defer(detach("package:other"))
 
   conflicts <- jupyter_conflicts()
@@ -14,7 +18,11 @@ test_that("jupyter_conflicts() finds functions masked by other packages", {
 
 test_that("a function reexported under the same name is no conflict", {
   withr::local_package("hera")
-  attach(list(display = hera::display), name = "package:other", warn.conflicts = FALSE)
+  attach(
+    list(display = hera::display),
+    name = "package:other",
+    warn.conflicts = FALSE
+  )
   withr::defer(detach("package:other"))
 
   expect_null(jupyter_conflicts()$display)
