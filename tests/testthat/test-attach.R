@@ -90,6 +90,35 @@ test_that("library(jupyter) attaches the core packages", {
   expect_true(all(paste0("package:", jupyter_packages()) %in% out))
 })
 
+test_that("jupyter.quiet attaches without the startup message", {
+  skip_if_not_installed("callr")
+  skip_if_not(
+    nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")),
+    "not in R CMD check"
+  )
+  attach_jupyter <- function(quiet) {
+    stderr <- withr::local_tempfile()
+    attached <- callr::r(
+      function(quiet) {
+        options(jupyter.quiet = quiet)
+        library(jupyter)
+        search()
+      },
+      args = list(quiet = quiet),
+      libpath = .libPaths(),
+      stderr = stderr
+    )
+    list(attached = attached, stderr = readLines(stderr, warn = FALSE))
+  }
+
+  loud <- attach_jupyter(FALSE)
+  expect_match(paste(loud$stderr, collapse = "\n"), "Attaching r-jupyter")
+
+  quiet <- attach_jupyter(TRUE)
+  expect_identical(quiet$stderr, character())
+  expect_true(all(paste0("package:", jupyter_packages()) %in% quiet$attached))
+})
+
 test_that("the peacock is an SVG image", {
   uri <- peacock_uri()
   expect_match(uri, "^data:image/svg\\+xml,%3Csvg")

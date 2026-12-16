@@ -61,6 +61,15 @@ is missing, here nothing:
 Both show as HTML in notebooks, and as text in a console. `jupyter_sitrep()`
 returns a data frame, which prints as this report, for scripts and tests.
 
+To attach the packages without the message, set the `jupyter.quiet` option,
+in your `.Rprofile` for example, as `tidyverse.quiet` does:
+
+```r
+options(jupyter.quiet = TRUE)
+```
+
+`suppressPackageStartupMessages(library(jupyter))` silences it once.
+
 ## Features of other packages
 
 Any package can declare the feature it provides, in its DESCRIPTION, and

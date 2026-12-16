@@ -1,3 +1,9 @@
+#' @section Options:
+#' - `jupyter.quiet`: `TRUE` attaches the packages without the startup
+#'   message of `library(jupyter)`, as `tidyverse.quiet` does. Set it in
+#'   `.Rprofile` for every session. `suppressPackageStartupMessages()`
+#'   silences it for one call. [jupyter_sitrep()] still reports everything.
+#'
 #' @keywords internal
 "_PACKAGE"
 
