@@ -1,0 +1,40 @@
+Package: jupyter
+Title: Use R in 'Jupyter' with the 'r-jupyter' Packages
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Romain", "François", email = "romain@tada.science",
+        role = c("aut", "cre")),
+    person("tada.science", role = "cph")
+  )
+Description: Install and attach the 'r-jupyter' packages, which extend
+    R in the 'xeus-r' 'Jupyter' kernel: notifications, the status bar and
+    'HTML' widgets. Each of them needs an extension of the frontend, such
+    as 'JupyterLab', which this package checks: it says which features
+    work in the current notebook, and how to install what is missing.
+License: MIT + file LICENSE
+URL: https://github.com/r-jupyter/jupyter
+BugReports: https://github.com/r-jupyter/jupyter/issues
+Encoding: UTF-8
+Depends:
+    R (>= 4.5.0)
+Imports:
+    cli,
+    hera (>= 1.0.0),
+    jupyter.htmlwidgets,
+    jupyter.notifications,
+    jupyter.statusbar,
+    rlang,
+    utils
+Suggests:
+    callr,
+    jsonlite,
+    testthat (>= 3.0.0),
+    withr
+Remotes:
+    r-jupyter/hera,
+    r-jupyter/jupyter.htmlwidgets,
+    r-jupyter/jupyter.notifications,
+    r-jupyter/jupyter.statusbar
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
