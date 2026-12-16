@@ -1,12 +1,18 @@
 .onAttach <- function(libname, pkgname) {
   attached <- jupyter_attach()
-  if (isTRUE(getOption("jupyter.quiet")) || is_loading_for_tests()) {
+  if (is_quiet() || is_loading_for_tests()) {
     return()
   }
   startup <- new_startup(attached)
   if (length(format(startup))) {
     inform_startup(startup)
   }
+}
+
+# options(jupyter.quiet = TRUE) attaches the packages without the startup
+# message, as tidyverse.quiet does.
+is_quiet <- function() {
+  isTRUE(getOption("jupyter.quiet"))
 }
 
 is_loading_for_tests <- function() {

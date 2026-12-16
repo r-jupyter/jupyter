@@ -8,6 +8,16 @@
 \description{
 Install and attach the 'r-jupyter' packages, which extend R in the 'xeus-r' 'Jupyter' kernel: notifications, the status bar and 'HTML' widgets. Each of them needs an extension of the frontend, such as 'JupyterLab', which this package checks: it says which features work in the current notebook, and how to install what is missing.
 }
+\section{Options}{
+
+\itemize{
+\item \code{jupyter.quiet}: \code{TRUE} attaches the packages without the startup
+message of \code{library(jupyter)}, as \code{tidyverse.quiet} does. Set it in
+\code{.Rprofile} for every session. \code{suppressPackageStartupMessages()}
+silences it for one call. \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} still reports everything.
+}
+}
+
 \seealso{
 Useful links:
 \itemize{
