@@ -28,22 +28,20 @@ test_that("a declaration replaces jupyter's own", {
   local_mocked_bindings(
     package_descriptions = function(packages = NULL) {
       data.frame(
-        Package = "jupyter.statusbar",
+        Package = "jupyter.errors",
         Version = "2.0.0",
-        "Config/jupyter/feature" = "Status bar",
-        "Config/jupyter/capability" = "r-jupyter.statusbar",
+        "Config/jupyter/feature" = "Errors",
+        "Config/jupyter/capability" = "r-jupyter.errors",
         "Config/jupyter/protocols" = "2",
-        "Config/jupyter/extension" = "jupyterlab-r-statusbar",
+        "Config/jupyter/extension" = "jupyterlab-r-errors",
         check.names = FALSE
       )
     }
   )
   features <- jupyter_features()
-  expect_identical(features$feature, c("Errors", "Notifications", "Status bar"))
-  expect_identical(
-    features$protocols[features$capability == "r-jupyter.statusbar"],
-    "2"
-  )
+  expect_identical(features$feature, "Errors")
+  expect_identical(features$package, "jupyter.errors")
+  expect_identical(features$protocols, "2")
 })
 
 test_that("package_descriptions() reads installed packages", {
