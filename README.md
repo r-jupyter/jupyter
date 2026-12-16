@@ -19,9 +19,11 @@ attaches:
 - [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications):
   notifications, with `notify()`;
 - [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar): items
-  in the status bar, with `status_item()`;
-- [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets):
-  live HTML widgets.
+  in the status bar, with `status_item()`.
+
+[jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) joins
+them once it implements its new design
+([r-jupyter/roadmap#14](https://github.com/r-jupyter/roadmap/issues/14)).
 
 ## What works in this notebook
 
@@ -35,8 +37,8 @@ what the frontend has. So `library(jupyter)` says what works in the notebook:
 
 ```
 ── Attaching r-jupyter packages ─────────────────────────── jupyter 0.1.0 ──
-✔ hera                  1.0.0     ✔ jupyter.notifications 0.1.0
-✔ jupyter.htmlwidgets   0.1.0     ✔ jupyter.statusbar     0.1.0
+✔ hera                  1.0.0     ✔ jupyter.statusbar     0.1.0
+✔ jupyter.notifications 0.1.0
 ── In this notebook ─────────────────────────────────────────────────────────
 ✔ Errors    ✔ Notifications
 ✖ Status bar: the extension jupyterlab-r-statusbar is missing.

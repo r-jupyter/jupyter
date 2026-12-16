@@ -2,7 +2,6 @@
 # attached.
 core <- c(
   "hera",
-  "jupyter.htmlwidgets",
   "jupyter.notifications",
   "jupyter.statusbar"
 )

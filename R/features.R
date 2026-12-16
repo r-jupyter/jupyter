@@ -44,8 +44,8 @@ new_features <- function(
 # R package provides, and those of the core packages until they declare
 # them. A declaration by a package replaces these.
 #
-# jupyter.htmlwidgets is left out until its extension announces a
-# capability, with protocol 2 (r-jupyter/roadmap#14).
+# jupyter.htmlwidgets joins jupyter, as a core package with its feature,
+# once it implements its new design (r-jupyter/roadmap#14).
 builtin_features <- function() {
   new_features(
     feature = c("Errors", "Notifications", "Status bar"),

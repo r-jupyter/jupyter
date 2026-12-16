@@ -4,8 +4,8 @@
       cli::cat_line(attached_lines(core))
     Output
       -- Attaching r-jupyter packages ------------------------------- jupyter 1.0.0 --
-      v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.htmlwidgets   1.0.0     v jupyter.statusbar     1.0.0
+      v hera                  1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.notifications 1.0.0     
 
 ---
 
@@ -13,8 +13,7 @@
       cli::cat_line(attached_lines(core[-1]))
     Output
       -- Attaching r-jupyter packages ------------------------------- jupyter 1.0.0 --
-      v jupyter.htmlwidgets   1.0.0     v jupyter.statusbar     1.0.0
-      v jupyter.notifications 1.0.0     
+      v jupyter.notifications 1.0.0     v jupyter.statusbar     1.0.0
 
 # the startup message says what works in a notebook
 

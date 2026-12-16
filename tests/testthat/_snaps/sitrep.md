@@ -8,7 +8,6 @@
       -- Packages --------------------------------------------------------------------
       v jupyter               1.0.0
       v hera                  1.0.0
-      v jupyter.htmlwidgets   1.0.0
       v jupyter.notifications 1.0.0
       v jupyter.statusbar     1.0.0
       -- Features --------------------------------------------------------------------
@@ -27,7 +26,6 @@
       -- Packages --------------------------------------------------------------------
       v jupyter               1.0.0
       v hera                  1.0.0
-      v jupyter.htmlwidgets   1.0.0
       v jupyter.notifications 1.0.0
       v jupyter.statusbar     1.0.0
       -- Features --------------------------------------------------------------------
@@ -46,7 +44,6 @@
       -- Packages --------------------------------------------------------------------
       v jupyter               1.0.0
       v hera                  1.0.0
-      v jupyter.htmlwidgets   1.0.0
       v jupyter.notifications 1.0.0
       v jupyter.statusbar     1.0.0
       -- Features --------------------------------------------------------------------
@@ -70,7 +67,6 @@
       -- Packages --------------------------------------------------------------------
       v jupyter               1.0.0
       v hera                  1.0.0
-      v jupyter.htmlwidgets   1.0.0
       v jupyter.notifications 1.0.0
       v jupyter.statusbar     1.0.0
       -- Features --------------------------------------------------------------------

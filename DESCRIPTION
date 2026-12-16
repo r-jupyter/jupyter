@@ -20,7 +20,6 @@ Depends:
 Imports:
     cli,
     hera (>= 1.0.0),
-    jupyter.htmlwidgets,
     jupyter.notifications,
     jupyter.statusbar,
     rlang,
@@ -32,7 +31,6 @@ Suggests:
     withr
 Remotes:
     r-jupyter/hera,
-    r-jupyter/jupyter.htmlwidgets,
     r-jupyter/jupyter.notifications,
     r-jupyter/jupyter.statusbar
 Config/testthat/edition: 3
