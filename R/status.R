@@ -114,6 +114,10 @@ feature_line <- function(row, connections_total) {
     ok = c(
       list("ok", paste0(row$feature, ": ")),
       source,
+      list(
+        " \u00b7 ",
+        protocol_text(common_protocols(row$protocols, row$announced))
+      ),
       if (row$connections < connections_total) {
         list(sprintf(
           ", in %d of %d connections",
@@ -160,4 +164,41 @@ feature_line <- function(row, connections_total) {
     }
   )
   do.call(line, parts)
+}
+
+# The protocols that both sides speak, from the protocols columns.
+common_protocols <- function(speaks, announced) {
+  intersect(parse_protocols(speaks), parse_protocols(announced))
+}
+
+# "protocol 1", or "protocols 1, 2".
+protocol_text <- function(protocols) {
+  paste0(
+    if (length(protocols) == 1L) "protocol " else "protocols ",
+    paste(protocols, collapse = ", ")
+  )
+}
+
+# One line per capability that a frontend connection announced, with its
+# protocols, also those that no feature declares, and in how many
+# connections when not in all.
+frontend_lines <- function(state) {
+  frontends <- state$frontends
+  if (!state$in_kernel || length(frontends) == 0L) {
+    return(list())
+  }
+  capabilities <- sort(unique(unlist(lapply(frontends, names))))
+  lapply(capabilities, function(capability) {
+    per_connection <- lapply(frontends, announced_protocols, capability)
+    protocols <- sort(unique(unlist(per_connection, use.names = FALSE)))
+    connections <- sum(lengths(per_connection) > 0L)
+    parts <- list("neutral", code(capability), " ", protocol_text(protocols))
+    if (connections < length(frontends)) {
+      parts <- c(
+        parts,
+        sprintf(", in %d of %d connections", connections, length(frontends))
+      )
+    }
+    do.call(line, parts)
+  })
 }

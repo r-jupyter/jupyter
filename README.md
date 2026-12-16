@@ -56,7 +56,7 @@ what the frontend has. So `library(jupyter)` says what works in the notebook:
 and `jupyter_sitrep()` details each feature, and says how to install what
 is missing, here nothing:
 
-![jupyter_sitrep() in JupyterLab: the kernel, the packages, and each feature working](man/figures/sitrep.png)
+![jupyter_sitrep() in JupyterLab: the kernel, the capabilities the frontend announced with their protocols, the packages, and each feature working](man/figures/sitrep.png)
 
 Both show as HTML in notebooks, and as text in a console. `jupyter_sitrep()`
 returns a data frame, which prints as this report, for scripts and tests.

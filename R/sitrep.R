@@ -105,6 +105,7 @@ format.jupyter_sitrep <- function(x, ...) {
   c(
     text_rule("Kernel"),
     vapply(kernel_lines(state), text_line, character(1)),
+    frontends_text(state),
     text_rule("Packages"),
     package_lines(attr(x, "packages")),
     text_rule("Features"),
@@ -133,6 +134,7 @@ sitrep_html <- function(x) {
   html_report(
     html_heading("Kernel"),
     vapply(kernel_lines(state), html_line, character(1)),
+    frontends_html(state),
     html_heading("Packages"),
     paste0(
       "<div>",
@@ -312,4 +314,20 @@ install_html <- function(install) {
     },
     if (!is.null(install$r)) c("<div>In R:</div>", html_pre(install$r))
   )
+}
+
+frontends_text <- function(state) {
+  lines <- frontend_lines(state)
+  if (length(lines) == 0L) {
+    return(character())
+  }
+  c(text_rule("Frontends"), vapply(lines, text_line, character(1)))
+}
+
+frontends_html <- function(state) {
+  lines <- frontend_lines(state)
+  if (length(lines) == 0L) {
+    return(character())
+  }
+  c(html_heading("Frontends"), vapply(lines, html_line, character(1)))
 }
