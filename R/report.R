@@ -29,7 +29,11 @@ html_parts <- function(parts) {
       parts,
       function(part) {
         if (is_code(part)) {
-          paste0("<code>", html_escape(part), "</code>")
+          paste0(
+            "<code style=\"white-space: nowrap;\">",
+            html_escape(part),
+            "</code>"
+          )
         } else {
           html_escape(part)
         }
