@@ -21,9 +21,13 @@ attaches:
 - [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar): items
   in the status bar, with `status_item()`.
 
-[jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets) joins
-them once it implements its new design
-([r-jupyter/roadmap#14](https://github.com/r-jupyter/roadmap/issues/14)).
+Two more join them once they implement their new designs:
+
+- [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets):
+  existing htmlwidgets, live and interactive
+  ([r-jupyter/roadmap#14](https://github.com/r-jupyter/roadmap/issues/14));
+- jupyter.widgets: Jupyter widgets, such as sliders, from R
+  ([r-jupyter/roadmap#13](https://github.com/r-jupyter/roadmap/issues/13)).
 
 ## What works in this notebook
 
