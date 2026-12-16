@@ -22,6 +22,11 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 - `inst/peacock.svg`: the peacock of the startup message, r-jupyter's
   avatar (`avatar/avatar-rounded.svg` in r-jupyter/.github), with the
   whitespace between tags removed. Update it from there.
+- `man/figures/`: the README's screenshots, of the startup message and of
+  `jupyter_sitrep()` in JupyterLab, at twice the pixel density, with the
+  notebook 960 pixels wide and neither cell active. Take them again in
+  [r-jupyter/preview](https://github.com/r-jupyter/preview)'s environment
+  when what they show changes.
 
 ## Build and check
 

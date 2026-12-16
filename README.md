@@ -37,33 +37,16 @@ extension fails quietly: a status item that never shows, for example.
 
 The kernel knows what R has, and through
 [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
-what the frontend has. So `library(jupyter)` says what works in the notebook.
-In a notebook, it shows as HTML; in a console, as text:
+what the frontend has. So `library(jupyter)` says what works in the notebook:
 
-```
-── Attaching r-jupyter packages ─────────────────────────── jupyter 0.1.0 ──
-✔ hera                  1.0.0     ✔ jupyter.statusbar     0.1.0
-✔ jupyter.notifications 0.1.0
-── In this notebook ─────────────────────────────────────────────────────────
-✔ Errors    ✔ Notifications
-✖ Status bar: the extension jupyterlab-r-statusbar is missing.
-ℹ See `jupyter::jupyter_sitrep()` to install what is missing.
-```
+![library(jupyter) in JupyterLab: the peacock of r-jupyter, the attached packages, notifications and the status bar working, and the errors extension missing](man/figures/startup.png)
 
 and `jupyter_sitrep()` says how to install what is missing:
 
-```
-── Features ─────────────────────────────────────────────────────────────────
-✔ Errors: in xeus-r
-✔ Notifications: jupyter.notifications 0.1.0
-✖ Status bar: the extension jupyterlab-r-statusbar is missing.
-── To complete ──────────────────────────────────────────────────────────────
-Where JupyterLab runs, then reload the page:
-  pip install --upgrade jupyterlab-r-statusbar
-```
+![jupyter_sitrep() in JupyterLab: the kernel, the packages, each feature, and the command that installs the missing extension](man/figures/sitrep.png)
 
-It returns a data frame, which prints as this report, for scripts and
-tests.
+Both show as HTML in notebooks, and as text in a console. `jupyter_sitrep()`
+returns a data frame, which prints as this report, for scripts and tests.
 
 ## Features of other packages
 
