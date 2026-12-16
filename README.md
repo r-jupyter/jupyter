@@ -37,7 +37,8 @@ extension fails quietly: a status item that never shows, for example.
 
 The kernel knows what R has, and through
 [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
-what the frontend has. So `library(jupyter)` says what works in the notebook:
+what the frontend has. So `library(jupyter)` says what works in the notebook.
+In a notebook, it shows as HTML; in a console, as text:
 
 ```
 ── Attaching r-jupyter packages ─────────────────────────── jupyter 0.1.0 ──
@@ -61,7 +62,8 @@ Where JupyterLab runs, then reload the page:
   pip install --upgrade jupyterlab-r-statusbar
 ```
 
-It returns the same as a data frame, for scripts and tests.
+It returns a data frame, which prints as this report, for scripts and
+tests.
 
 ## Features of other packages
 

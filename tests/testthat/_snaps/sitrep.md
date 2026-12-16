@@ -1,7 +1,7 @@
 # jupyter_sitrep() outside a kernel
 
     Code
-      status <- jupyter_sitrep()
+      print(status)
     Output
       -- Kernel ----------------------------------------------------------------------
       x R is not running in the xeus-r kernel: features need xeus-r 1.0.0 or later.
@@ -82,9 +82,16 @@
 # missing packages are installed with pak
 
     Code
-      cli::cat_line(install_lines(status))
+      cli::cat_line(install_text(install_commands(status)))
     Output
       -- To complete -----------------------------------------------------------------
       In R:
         pak::pak(c("not.installed", "r-jupyter/jupyter.statusbar"))
+
+# in a notebook, the sitrep is HTML
+
+    Code
+      cat(bundle$data[["text/html"]])
+    Output
+      <div class="r-jupyter-report" style="font-family: var(--jp-ui-font-family, sans-serif); font-size: var(--jp-ui-font-size1, 13px); line-height: 1.6;"><div style="font-weight: 600; margin-top: 0.6em;">Kernel</div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> R is running in the xeus-r kernel.</div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> 1 frontend connection said what it supports.</div><div style="font-weight: 600; margin-top: 0.6em;">Packages</div><div><span style="white-space: nowrap;"><code>jupyter</code> 1.0.0</span><span style="color: var(--jp-ui-font-color2, #757575);"> · </span><span style="white-space: nowrap;"><code>hera</code> 1.0.0</span><span style="color: var(--jp-ui-font-color2, #757575);"> · </span><span style="white-space: nowrap;"><code>jupyter.notifications</code> 1.0.0</span><span style="color: var(--jp-ui-font-color2, #757575);"> · </span><span style="white-space: nowrap;"><code>jupyter.statusbar</code> 1.0.0</span></div><div style="font-weight: 600; margin-top: 0.6em;">Features</div><div><span style="color: var(--jp-error-color1, #d32f2f);">✖</span> Errors: the extension <code>jupyterlab-r-errors</code> is missing.</div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> Notifications: <code>jupyter.notifications</code> 1.0.0</div><div><span style="color: var(--jp-error-color1, #d32f2f);">✖</span> Status bar: <code>jupyterlab-r-statusbar</code> speaks protocol 2, and <code>jupyter.statusbar</code> protocol 1. Update <code>jupyter.statusbar</code>.</div><div style="font-weight: 600; margin-top: 0.6em;">To complete</div><div>Where JupyterLab runs, then reload the page:</div><pre style="margin: 0.2em 0 0.2em 1.4em; padding: 0.4em 0.6em; background: var(--jp-layout-color2, #eee); border-radius: 2px;">pip install --upgrade jupyterlab-r-errors</pre><div>In R:</div><pre style="margin: 0.2em 0 0.2em 1.4em; padding: 0.4em 0.6em; background: var(--jp-layout-color2, #eee); border-radius: 2px;">pak::pak(&quot;r-jupyter/jupyter.statusbar&quot;)</pre></div>
 

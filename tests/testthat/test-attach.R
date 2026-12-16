@@ -1,23 +1,21 @@
 test_that("the startup message lists the attached packages", {
   local_versions()
-  expect_snapshot(cli::cat_line(attached_lines(core)))
-  expect_snapshot(cli::cat_line(attached_lines(core[-1])))
-  expect_identical(attached_lines(character()), character())
+  expect_snapshot(print(new_startup(core)))
+  expect_snapshot(print(new_startup(core[-1])))
+  expect_identical(format(new_startup(character())), character())
 })
 
 test_that("the startup message says what works in a notebook", {
   local_versions()
-  expect_identical(notebook_lines(notebook_state()), character())
-
   kernel <- hera::local_mock_kernel()
-  expect_snapshot(cli::cat_line(notebook_lines(notebook_state())))
+  expect_snapshot(print(new_startup(character())))
 
   announce(
     kernel,
     "r-jupyter.errors" = list(protocols = 1L),
     "r-jupyter.notifications" = list(protocols = 1L)
   )
-  expect_snapshot(cli::cat_line(notebook_lines(notebook_state())))
+  expect_snapshot(print(new_startup(character())))
 
   announce(
     kernel,
@@ -25,7 +23,51 @@ test_that("the startup message says what works in a notebook", {
     "r-jupyter.notifications" = list(protocols = 1L),
     "r-jupyter.statusbar" = list(protocols = 1L)
   )
-  expect_snapshot(cli::cat_line(notebook_lines(notebook_state())))
+  expect_snapshot(print(new_startup(character())))
+})
+
+test_that("text rules are no wider than 80 columns", {
+  withr::local_options(cli.width = 200)
+  local_versions()
+  expect_true(all(cli::ansi_nchar(format(new_startup(core))) <= 80))
+})
+
+test_that("in a notebook, the startup message is HTML", {
+  local_versions()
+  kernel <- hera::local_mock_kernel()
+  announce(kernel, "r-jupyter.notifications" = list(protocols = 1L))
+  bundle <- hera::mime_bundle(new_startup(core))
+  expect_named(bundle$data, c("text/plain", "text/html"))
+  expect_snapshot(cat(bundle$data[["text/html"]]))
+  expect_false(grepl("\033", bundle$data[["text/plain"]], fixed = TRUE))
+})
+
+test_that("a notebook shows the startup message, not stderr", {
+  local_versions()
+  kernel <- hera::local_mock_kernel()
+  # Not in expect_silent(), which muffles messages, as
+  # suppressPackageStartupMessages() does.
+  inform_startup(new_startup(core))
+  outputs <- kernel$outputs()
+  expect_length(outputs, 1L)
+  expect_true("text/html" %in% names(outputs[[1]]$data))
+})
+
+test_that("the startup message can be muffled", {
+  local_versions()
+  kernel <- hera::local_mock_kernel()
+  suppressPackageStartupMessages(inform_startup(new_startup(core)))
+  expect_length(kernel$outputs(), 0L)
+
+  expect_message(
+    inform_startup(new_startup(core)),
+    class = "packageStartupMessage"
+  )
+})
+
+test_that("outside a kernel, the startup message is text on stderr", {
+  local_versions()
+  expect_snapshot(inform_startup(new_startup(core)))
 })
 
 test_that("library(jupyter) attaches the core packages", {

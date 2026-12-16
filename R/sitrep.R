@@ -21,6 +21,9 @@
 #' Announcements arrive between cells: right after a restart, run
 #' `jupyter_sitrep()` again in a new cell.
 #'
+#' In a notebook, the report shows as HTML, in the notebook's own font; in
+#' a console, as text.
+#'
 #' @section Features of other packages:
 #' Any package can declare the feature it provides, in its DESCRIPTION,
 #' and `jupyter_sitrep()` checks it when it is installed:
@@ -40,7 +43,8 @@
 #' * `extension`: the name of the extension's Python package, which
 #'   installs it.
 #'
-#' @returns A data frame with a row for each feature, invisibly:
+#' @returns A data frame with a row for each feature, of class
+#'   `jupyter_sitrep`, which prints the report:
 #'   * `feature`, `package`, `capability`, `extension`: as declared.
 #'     `package` is `NA` for a feature of the kernel itself.
 #'   * `protocols`: the versions of the protocol that R speaks, as `"1, 2"`.
@@ -59,67 +63,162 @@
 jupyter_sitrep <- function() {
   state <- notebook_state()
   status <- feature_status(jupyter_features(installed = TRUE), state)
-  cli::cat_line(sitrep_lines(status, state))
-  invisible(status)
+  new_sitrep(status, state)
 }
 
-sitrep_lines <- function(status, state) {
-  n <- length(state$frontends)
-  c(
-    cli::rule(left = "Kernel"),
-    kernel_lines(state),
-    cli::rule(left = "Packages"),
-    package_lines(jupyter_packages()),
-    cli::rule(left = "Features"),
-    feature_lines(status, n),
-    install_lines(status)
+new_sitrep <- function(status, state) {
+  packages <- jupyter_packages()
+  structure(
+    status,
+    class = c("jupyter_sitrep", "data.frame"),
+    state = state,
+    packages = stats::setNames(
+      vapply(packages, package_version_string, character(1)),
+      packages
+    )
   )
 }
 
-kernel_lines <- function(state) {
-  tick <- cli::col_green(cli::symbol$tick)
-  cross <- cli::col_red(cli::symbol$cross)
-  info <- cli::col_cyan(cli::symbol$info)
-  n <- length(state$frontends)
+# Whether x still has what the report needs: a subset of columns loses
+# its attributes, and is shown as the data frame it is.
+is_report <- function(x) {
+  !is.null(attr(x, "state")) &&
+    all(
+      c(
+        names(new_features()),
+        "version",
+        "announced",
+        "connections",
+        "status"
+      ) %in%
+        names(x)
+    )
+}
 
-  if (!state$in_kernel) {
-    return(paste(
-      cross,
-      "R is not running in the xeus-r kernel: features need xeus-r 1.0.0 or later."
-    ))
+#' @export
+format.jupyter_sitrep <- function(x, ...) {
+  if (!is_report(x)) {
+    return(format(as.data.frame(x), ...))
   }
-  if (!state$announces) {
-    return(c(
-      paste(tick, "R is running in the xeus-r kernel."),
+  state <- attr(x, "state")
+  install <- install_commands(x)
+  c(
+    text_rule("Kernel"),
+    vapply(kernel_lines(state), text_line, character(1)),
+    text_rule("Packages"),
+    package_lines(attr(x, "packages")),
+    text_rule("Features"),
+    vapply(
+      feature_lines(x, length(state$frontends)),
+      text_line,
+      character(1)
+    ),
+    install_text(install)
+  )
+}
+
+#' @export
+print.jupyter_sitrep <- function(x, ...) {
+  if (!is_report(x)) {
+    print(as.data.frame(x), ...)
+  } else {
+    cli::cat_line(format(x))
+  }
+  invisible(x)
+}
+
+sitrep_html <- function(x) {
+  state <- attr(x, "state")
+  packages <- attr(x, "packages")
+  html_report(
+    html_heading("Kernel"),
+    vapply(kernel_lines(state), html_line, character(1)),
+    html_heading("Packages"),
+    paste0(
+      "<div>",
       paste(
-        cross,
-        "This kernel doesn't receive what frontends support: it needs a",
-        "newer xeus-r."
+        html_package(names(packages), packages),
+        collapse = html_muted(" \u00b7 ")
+      ),
+      "</div>"
+    ),
+    html_heading("Features"),
+    vapply(
+      feature_lines(x, length(state$frontends)),
+      html_line,
+      character(1)
+    ),
+    install_html(install_commands(x))
+  )
+}
+
+#' @exportS3Method hera::mime_types
+mime_types.jupyter_sitrep <- function(x) {
+  if (is_report(x)) c("text/plain", "text/html") else NextMethod()
+}
+
+#' @exportS3Method hera::mime_bundle
+mime_bundle.jupyter_sitrep <- function(
+  x,
+  mimetypes = hera::mime_types(x),
+  ...
+) {
+  if (!is_report(x)) {
+    return(NextMethod())
+  }
+  data <- list()
+  if ("text/plain" %in% mimetypes) {
+    data[["text/plain"]] <- paste(cli::ansi_strip(format(x)), collapse = "\n")
+  }
+  if ("text/html" %in% mimetypes) {
+    data[["text/html"]] <- sitrep_html(x)
+  }
+  list(data = data, metadata = list())
+}
+
+kernel_lines <- function(state) {
+  n <- length(state$frontends)
+  if (!state$in_kernel) {
+    return(list(line(
+      "error",
+      "R is not running in the xeus-r kernel: features need xeus-r 1.0.0 or later."
+    )))
+  }
+  running <- line("ok", "R is running in the xeus-r kernel.")
+  if (!state$announces) {
+    return(list(
+      running,
+      line(
+        "error",
+        "This kernel doesn't receive what frontends support: it needs a newer xeus-r."
       )
     ))
   }
-  c(
-    paste(tick, "R is running in the xeus-r kernel."),
+  list(
+    running,
     if (n == 0L) {
-      paste(
-        info,
-        "No frontend has said what it supports. JupyterLab does with the",
-        "jupyterlab-frontend-capabilities extension, after the first cell",
-        "that runs once it is connected."
+      line(
+        "info",
+        "No frontend has said what it supports. JupyterLab does with the ",
+        code("jupyterlab-frontend-capabilities"),
+        " extension, after the first cell that runs once it is connected."
       )
     } else {
-      paste(
-        tick,
-        cli::format_inline(
-          "{n} frontend connection{?s} said what {?it supports/they support}."
+      line(
+        "ok",
+        sprintf(
+          "%d frontend connection%s said what %s.",
+          n,
+          if (n == 1L) "" else "s",
+          if (n == 1L) "it supports" else "they support"
         )
       )
     }
   )
 }
 
-package_lines <- function(packages) {
-  versions <- vapply(packages, package_version_string, character(1))
+package_lines <- function(versions) {
+  packages <- names(versions)
   paste0(
     ifelse(
       is.na(versions),
@@ -133,19 +232,18 @@ package_lines <- function(packages) {
   )
 }
 
-# How to install what is missing: the extensions where JupyterLab runs,
-# and the R packages.
-install_lines <- function(status) {
+# How to install what is missing: the extensions where JupyterLab runs, and
+# the R packages.
+install_commands <- function(status) {
   is_behind <- function(side) {
-    status$status == "protocol" &
-      vapply(
-        seq_len(nrow(status)),
-        function(i) {
-          status$status[[i]] == "protocol" &&
-            behind(status$protocols[[i]], status$announced[[i]]) == side
-        },
-        logical(1)
-      )
+    vapply(
+      seq_len(nrow(status)),
+      function(i) {
+        status$status[[i]] == "protocol" &&
+          behind(status$protocols[[i]], status$announced[[i]]) == side
+      },
+      logical(1)
+    )
   }
 
   extensions <- status$extension[
@@ -156,43 +254,62 @@ install_lines <- function(status) {
   ]
   packages <- packages[!is.na(packages)]
 
-  if (length(extensions) == 0L && length(packages) == 0L) {
-    return(character())
-  }
-
-  lines <- cli::rule(left = "To complete")
-  if (length(extensions)) {
-    # Several extensions: all of them, with the metapackage.
-    python <- if (length(extensions) > 1L) "jupyterlab-r" else extensions
-    lines <- c(
-      lines,
-      "Where JupyterLab runs, then reload the page:",
-      paste0("  pip install --upgrade ", python)
-    )
-  }
-  if (length(packages)) {
-    remotes <- ifelse(
-      packages %in% core,
-      paste0("r-jupyter/", packages),
-      packages
-    )
-    lines <- c(
-      lines,
-      "In R:",
+  list(
+    python = if (length(extensions)) {
+      # Several extensions: all of them, with the metapackage.
+      paste(
+        "pip install --upgrade",
+        if (length(extensions) > 1L) "jupyterlab-r" else extensions
+      )
+    },
+    r = if (length(packages)) {
+      remotes <- ifelse(
+        packages %in% core,
+        paste0("r-jupyter/", packages),
+        packages
+      )
+      quoted <- encodeString(remotes, quote = "\"")
       paste0(
-        "  pak::pak(",
-        if (length(remotes) == 1L) {
-          encodeString(remotes, quote = "\"")
+        "pak::pak(",
+        if (length(quoted) == 1L) {
+          quoted
         } else {
-          paste0(
-            "c(",
-            paste(encodeString(remotes, quote = "\""), collapse = ", "),
-            ")"
-          )
+          paste0("c(", paste(quoted, collapse = ", "), ")")
         },
         ")"
       )
-    )
+    }
+  )
+}
+
+install_text <- function(install) {
+  if (is.null(install$python) && is.null(install$r)) {
+    return(character())
   }
-  lines
+  c(
+    text_rule("To complete"),
+    if (!is.null(install$python)) {
+      c(
+        "Where JupyterLab runs, then reload the page:",
+        paste0("  ", install$python)
+      )
+    },
+    if (!is.null(install$r)) c("In R:", paste0("  ", install$r))
+  )
+}
+
+install_html <- function(install) {
+  if (is.null(install$python) && is.null(install$r)) {
+    return(character())
+  }
+  c(
+    html_heading("To complete"),
+    if (!is.null(install$python)) {
+      c(
+        "<div>Where JupyterLab runs, then reload the page:</div>",
+        html_pre(install$python)
+      )
+    },
+    if (!is.null(install$r)) c("<div>In R:</div>", html_pre(install$r))
+  )
 }

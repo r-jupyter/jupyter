@@ -53,24 +53,28 @@ is_conflict <- function(name, envs) {
 }
 
 conflict_lines <- function(conflicts) {
-  vapply(
-    names(conflicts),
-    function(name) {
-      packages <- conflicts[[name]]
-      masked <- paste0(packages[-1], "::", name, "()")
-      paste0(
-        cli::col_red(cli::symbol$cross),
-        " ",
-        packages[[1]],
-        "::",
-        name,
-        "() masks ",
-        paste(masked, collapse = ", ")
+  lapply(names(conflicts), function(name) {
+    packages <- conflicts[[name]]
+    masked <- lapply(paste0(packages[-1], "::", name, "()"), code)
+    separated <- utils::head(
+      unlist(lapply(masked, function(m) list(m, ", ")), recursive = FALSE),
+      -1L
+    )
+    do.call(
+      line,
+      c(
+        list("error", code(paste0(packages[[1]], "::", name, "()")), " masks "),
+        separated
       )
-    },
-    character(1),
-    USE.NAMES = FALSE
-  )
+    )
+  })
+}
+
+conflicts_html <- function(conflicts) {
+  if (length(conflicts) == 0L) {
+    return(character())
+  }
+  vapply(conflict_lines(conflicts), html_line, character(1))
 }
 
 #' @export
@@ -79,8 +83,8 @@ format.jupyter_conflicts <- function(x, ...) {
     return(character())
   }
   c(
-    cli::rule(left = "Conflicts", right = "jupyter_conflicts()"),
-    conflict_lines(x)
+    text_rule(left = "Conflicts", right = "jupyter_conflicts()"),
+    vapply(conflict_lines(x), text_line, character(1))
   )
 }
 

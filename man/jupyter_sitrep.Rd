@@ -7,7 +7,8 @@
 jupyter_sitrep()
 }
 \value{
-A data frame with a row for each feature, invisibly:
+A data frame with a row for each feature, of class
+\code{jupyter_sitrep}, which prints the report:
 \itemize{
 \item \code{feature}, \code{package}, \code{capability}, \code{extension}: as declared.
 \code{package} is \code{NA} for a feature of the kernel itself.
@@ -43,6 +44,9 @@ extension. Without it, and in headless runs such as with papermill or
 nbconvert, the kernel can't know which extensions are installed.
 Announcements arrive between cells: right after a restart, run
 \code{jupyter_sitrep()} again in a new cell.
+
+In a notebook, the report shows as HTML, in the notebook's own font; in
+a console, as text.
 }
 \section{Features of other packages}{
 
