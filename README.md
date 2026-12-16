@@ -21,6 +21,15 @@ attaches:
 - [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar): items
   in the status bar, with `status_item()`.
 
+Its core features, whose extensions
+[jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r) installs:
+
+| Feature | Where R has it | JupyterLab extension |
+| --- | --- | --- |
+| Errors as panels, with their causes and backtrace | the kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Notifications | jupyter.notifications | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
+| Items in the status bar | jupyter.statusbar | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
+
 More join them once they implement their designs:
 
 - [jupyter.htmlwidgets](https://github.com/r-jupyter/jupyter.htmlwidgets):
@@ -42,11 +51,12 @@ The kernel knows what R has, and through
 [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
 what the frontend has. So `library(jupyter)` says what works in the notebook:
 
-![library(jupyter) in JupyterLab: the peacock of r-jupyter, the attached packages, notifications and the status bar working, and the errors extension missing](man/figures/startup.png)
+![library(jupyter) in JupyterLab: the peacock of r-jupyter, the attached packages, and errors, notifications and the status bar working](man/figures/startup.png)
 
-and `jupyter_sitrep()` says how to install what is missing:
+and `jupyter_sitrep()` details each feature, and says how to install what
+is missing, here nothing:
 
-![jupyter_sitrep() in JupyterLab: the kernel, the packages, each feature, and the command that installs the missing extension](man/figures/sitrep.png)
+![jupyter_sitrep() in JupyterLab: the kernel, the packages, and each feature working](man/figures/sitrep.png)
 
 Both show as HTML in notebooks, and as text in a console. `jupyter_sitrep()`
 returns a data frame, which prints as this report, for scripts and tests.
