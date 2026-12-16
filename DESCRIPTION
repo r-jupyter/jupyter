@@ -12,7 +12,7 @@ Description: Install and attach the 'r-jupyter' packages, which extend
     as 'JupyterLab', which this package checks: it says which features
     work in the current notebook, and how to install what is missing.
 License: MIT + file LICENSE
-URL: https://github.com/r-jupyter/jupyter
+URL: https://r-jupyter.github.io/jupyter/, https://github.com/r-jupyter/jupyter
 BugReports: https://github.com/r-jupyter/jupyter/issues
 Encoding: UTF-8
 Depends:
@@ -33,6 +33,7 @@ Remotes:
     r-jupyter/hera,
     r-jupyter/jupyter.notifications,
     r-jupyter/jupyter.statusbar
+Config/Needs/website: r-jupyter/jupyter.pkgdown
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.1.2

@@ -1,0 +1,23 @@
+url: https://r-jupyter.github.io/jupyter/
+
+# The look, the navigation bar and the footer of every r-jupyter site:
+# https://github.com/r-jupyter/jupyter.pkgdown
+template:
+  package: jupyter.pkgdown
+  bootstrap: 5
+
+reference:
+  - title: What works in this notebook
+    desc: Which features work, from the R packages to the JupyterLab extensions.
+    contents:
+      - jupyter_sitrep
+  - title: The r-jupyter packages
+    contents:
+      - jupyter_packages
+      - jupyter_conflicts
+
+articles:
+  - title: Features
+    navbar: Features
+    contents:
+      - articles/errors

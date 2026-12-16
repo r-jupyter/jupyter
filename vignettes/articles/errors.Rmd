@@ -1,0 +1,88 @@
+---
+title: "Errors as panels"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+Errors is one of jupyter's core features. It has no R package: the
+[xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel sends the structure
+of each error, and
+[jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a
+JupyterLab extension, shows it as a panel: the message on the left, the
+backtrace on the right.
+
+```{r, echo = FALSE}
+jupyter.pkgdown::jupyterlab_screenshot(
+  "figures/errors-panels.png",
+  alt = "An error from cli and a chained error from dplyr, each shown as a panel: the message on the left, with cli's markup in colour, and the backtrace on the right"
+)
+```
+
+- **What the author wrote:** messages keep the structure their author gave
+  them with [cli](https://cli.r-lib.org) or [rlang](https://rlang.r-lib.org).
+  Bullets have their own lines, and the markup is in colour: arguments,
+  functions, classes, values and links.
+- **Chains of errors:** each cause has its own header.
+- **A short backtrace:** by default, only the calls from the cell to the
+  error, with where each call is in the notebook, such as `In [3], line 1`.
+- **The full trace on demand:** **Show all frames** shows the whole tree,
+  including the frames rlang hides, which are faded.
+
+```{r, echo = FALSE}
+jupyter.pkgdown::jupyterlab_screenshot(
+  "figures/errors-backtrace.png",
+  alt = "The full backtrace of the dplyr error, as a tree"
+)
+```
+
+## Both sides
+
+| Feature | Errors |
+| --- | --- |
+| R side | the xeus-r kernel, 1.0.0 or later |
+| JupyterLab extension | `jupyterlab-r-errors` |
+| Capability | `r-jupyter.errors` |
+| Protocols | 1 |
+
+Where JupyterLab runs, then reload the page:
+
+```sh
+pip install jupyterlab-r-errors
+```
+
+Or every r-jupyter extension at once, with `pip install jupyterlab-r`.
+
+Unlike the other features, Errors is declared by jupyter itself rather than
+by a package's `DESCRIPTION`, since no R package provides it.
+`jupyter_sitrep()` reports it as working when the kernel is xeus-r and
+JupyterLab announces `r-jupyter.errors` through
+[jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities).
+
+## Without the extension
+
+When the extension is installed, xeus-r sends the structure of each error
+along with it, as `application/vnd.r-jupyter.error+json`. The extension shows
+that structure as a panel and hides the text error that follows it.
+
+- **Without the extension**, the kernel sends nothing more. Other frontends,
+  such as nbconvert, VS Code or GitHub, show the text error, as R's console
+  prints it:
+
+```{r, echo = FALSE}
+jupyter.pkgdown::jupyterlab_screenshot(
+  "figures/errors-text.png",
+  alt = "The same errors as console text"
+)
+```
+
+- **Saved notebooks:** the structure is saved with the outputs, so the
+  panels come back when the notebook is opened again.
+- **Turning it off:** in R, `options(xeusr.error_data = FALSE)`.
+
+## The protocol
+
+The structure of errors, and how the extension asks xeus-r for it, are in
+the extension's
+[design](https://github.com/r-jupyter/jupyterlab-r-errors/blob/main/docs/design.md).

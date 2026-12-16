@@ -66,3 +66,13 @@ checks it.
 - R code is ASCII: write symbols as `\u` escapes.
 - `R (>= 4.5.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.
+
+## The website
+
+https://r-jupyter.github.io/jupyter/, built by pkgdown with the r-jupyter
+template, [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown),
+and published by the pkgdown workflow from main. `_pkgdown.yml` holds only
+what is this package's own: its URL, reference sections and articles.
+`vignettes/articles/errors.Rmd` documents the Errors feature, which no R
+package provides; its screenshots come from jupyterlab-r-errors'
+`docs/images/`.
