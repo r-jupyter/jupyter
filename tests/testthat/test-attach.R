@@ -34,6 +34,7 @@ test_that("text rules are no wider than 80 columns", {
 
 test_that("in a notebook, the startup message is HTML", {
   local_versions()
+  local_mocked_bindings(peacock_uri = function() "data:image/svg+xml,peacock")
   kernel <- hera::local_mock_kernel()
   announce(kernel, "r-jupyter.notifications" = list(protocols = 1L))
   bundle <- hera::mime_bundle(new_startup(core))
@@ -87,4 +88,12 @@ test_that("library(jupyter) attaches the core packages", {
     libpath = .libPaths()
   )
   expect_true(all(paste0("package:", jupyter_packages()) %in% out))
+})
+
+test_that("the peacock is an SVG image", {
+  uri <- peacock_uri()
+  expect_match(uri, "^data:image/svg\\+xml,%3Csvg")
+  svg <- utils::URLdecode(sub("^data:image/svg\\+xml,", "", uri))
+  expect_match(svg, "</svg>$")
+  expect_no_match(svg, "<script", fixed = TRUE)
 })

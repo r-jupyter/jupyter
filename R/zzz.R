@@ -218,5 +218,5 @@ startup_html <- function(x) {
     )
   }
 
-  html_report(header, notebook, conflicts_html(x$conflicts))
+  html_report(html_with_peacock(header, notebook, conflicts_html(x$conflicts)))
 }

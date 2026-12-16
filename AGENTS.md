@@ -19,6 +19,9 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 - `R/zzz.R`: the startup message, the same two ways.
 - `R/report.R`: messages written once, as lines of parts, and shown as text
   or HTML.
+- `inst/peacock.svg`: the peacock of the startup message, r-jupyter's
+  avatar (`avatar/avatar-rounded.svg` in r-jupyter/.github), with the
+  whitespace between tags removed. Update it from there.
 
 ## Build and check
 

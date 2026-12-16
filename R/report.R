@@ -135,3 +135,41 @@ html_pre <- function(lines) {
 can_display <- function() {
   hera::is_xeusr() && hera::xeusr_has_capability("display")
 }
+
+# The peacock of r-jupyter's avatar (github.com/r-jupyter/.github, avatar/),
+# as a data URI: an image, which can't run code, even in a notebook that
+# isn't trusted.
+peacock_uri <- function() {
+  if (is.null(the$peacock)) {
+    path <- system.file("peacock.svg", package = "jupyter")
+    svg <- paste(
+      readLines(path, warn = FALSE, encoding = "UTF-8"),
+      collapse = ""
+    )
+    the$peacock <- paste0(
+      "data:image/svg+xml,",
+      utils::URLencode(svg, reserved = TRUE)
+    )
+  }
+  the$peacock
+}
+
+html_peacock <- function(size = "3.6em") {
+  sprintf(
+    "<img src=\"%s\" alt=\"r-jupyter\" width=\"56\" height=\"56\" style=\"width: %s; height: %s; flex: none;\">",
+    peacock_uri(),
+    size,
+    size
+  )
+}
+
+# The peacock on the left, and the content on its right.
+html_with_peacock <- function(...) {
+  paste0(
+    "<div style=\"display: flex; gap: 0.9em; align-items: center;\">",
+    html_peacock(),
+    "<div>",
+    paste(c(...), collapse = ""),
+    "</div></div>"
+  )
+}
