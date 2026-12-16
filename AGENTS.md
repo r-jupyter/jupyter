@@ -13,9 +13,20 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
   (`Config/jupyter/*`), and those jupyter declares itself.
 - `R/status.R`: whether each feature works, from what the frontends
   announced.
-- `R/sitrep.R`: `jupyter_sitrep()`.
+- `R/sitrep.R`: `jupyter_sitrep()`, an object that shows as HTML in a
+  notebook and as text in a console.
 - `R/conflicts.R`: `jupyter_conflicts()`.
-- `R/zzz.R`: the startup message.
+- `R/zzz.R`: the startup message, the same two ways.
+- `R/report.R`: messages written once, as lines of parts, and shown as text
+  or HTML.
+- `inst/peacock.svg`: the peacock of the startup message, r-jupyter's
+  avatar (`avatar/avatar-rounded.svg` in r-jupyter/.github), with the
+  whitespace between tags removed. Update it from there.
+- `man/figures/`: the README's screenshots, of the startup message and of
+  `jupyter_sitrep()` in JupyterLab, at twice the pixel density, with the
+  notebook 960 pixels wide and neither cell active. Take them again in
+  [r-jupyter/preview](https://github.com/r-jupyter/preview)'s environment
+  when what they show changes.
 
 ## Build and check
 
@@ -44,8 +55,14 @@ checks it.
   Reading every installed package is for `jupyter_sitrep()`.
 - Without a kernel, or before any frontend announced, nothing is reported
   missing: the kernel doesn't know.
-- Output goes to stdout with `cli::cat_line()`, not through conditions, so
-  that it isn't shown as an error stream in notebooks. Only the startup
-  message is a message.
+- In a notebook, reports show as HTML, through hera's `mime_bundle()`
+  methods, with a `text/plain` fallback: never as text on stderr, which
+  notebooks show as an error. Text goes to stdout with `cli::cat_line()`,
+  and its rules are at most 80 columns wide, as R doesn't know a notebook's
+  width.
+- The startup message is still signalled as a `packageStartupMessage`
+  first, so that `suppressPackageStartupMessages()` and other handlers
+  can muffle it. It is shown only if nothing did.
+- R code is ASCII: write symbols as `\u` escapes.
 - `R (>= 4.5.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.

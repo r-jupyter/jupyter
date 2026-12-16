@@ -95,93 +95,69 @@ behind <- function(protocols, announced) {
 # Where R gets a feature from: its package and version, or the kernel.
 feature_source <- function(package, version) {
   if (is.na(package)) {
-    return("in xeus-r")
+    return(list("in xeus-r"))
   }
-  if (is.na(version)) package else paste(package, version)
+  if (is.na(version)) list(code(package)) else list(code(package), " ", version)
 }
 
-# A line for each feature, with a symbol, for jupyter_sitrep() and the
-# attach message.
+# A line for each feature, for jupyter_sitrep() and the startup message.
 feature_lines <- function(status, connections_total) {
-  vapply(
-    seq_len(nrow(status)),
-    function(i) {
-      row <- as.list(status[i, ])
-      source <- feature_source(row$package, row$version)
-      switch(
-        row$status,
-        ok = {
-          partial <- if (row$connections < connections_total) {
-            cli::format_inline(
-              ", in {row$connections} of {connections_total} connections"
-            )
-          }
-          paste0(
-            cli::col_green(cli::symbol$tick),
-            " ",
-            row$feature,
-            ": ",
-            source,
-            partial
-          )
-        },
-        no_package = paste0(
-          cli::col_red(cli::symbol$cross),
-          " ",
-          row$feature,
-          ": the R package ",
-          row$package,
-          " is missing."
-        ),
-        no_kernel = paste0(
-          cli::symbol$bullet,
-          " ",
-          row$feature,
-          ": ",
-          source
-        ),
-        unknown = paste0(
-          cli::col_cyan(cli::symbol$info),
-          " ",
-          row$feature,
-          ": ",
-          source,
-          ", the frontend is not known yet."
-        ),
-        no_extension = paste0(
-          cli::col_red(cli::symbol$cross),
-          " ",
-          row$feature,
-          ": the extension ",
-          row$extension,
-          " is missing."
-        ),
-        protocol = {
-          r_side <- if (is.na(row$package)) "xeus-r" else row$package
-          update <- if (behind(row$protocols, row$announced) == "extension") {
-            row$extension
-          } else {
-            r_side
-          }
-          paste0(
-            cli::col_red(cli::symbol$cross),
-            " ",
-            row$feature,
-            ": ",
-            row$extension,
-            " speaks protocol ",
-            row$announced,
-            ", and ",
-            r_side,
-            " protocol ",
-            row$protocols,
-            ". Update ",
-            update,
-            "."
-          )
-        }
+  lapply(seq_len(nrow(status)), function(i) {
+    feature_line(as.list(status[i, ]), connections_total)
+  })
+}
+
+feature_line <- function(row, connections_total) {
+  source <- feature_source(row$package, row$version)
+  parts <- switch(
+    row$status,
+    ok = c(
+      list("ok", paste0(row$feature, ": ")),
+      source,
+      if (row$connections < connections_total) {
+        list(sprintf(
+          ", in %d of %d connections",
+          row$connections,
+          connections_total
+        ))
+      }
+    ),
+    no_package = list(
+      "error",
+      paste0(row$feature, ": the R package "),
+      code(row$package),
+      " is missing."
+    ),
+    no_kernel = c(list("neutral", paste0(row$feature, ": ")), source),
+    unknown = c(
+      list("info", paste0(row$feature, ": ")),
+      source,
+      list(", the frontend is not known yet.")
+    ),
+    no_extension = list(
+      "error",
+      paste0(row$feature, ": the extension "),
+      code(row$extension),
+      " is missing."
+    ),
+    protocol = {
+      r_side <- if (is.na(row$package)) "xeus-r" else row$package
+      update <- if (behind(row$protocols, row$announced) == "extension") {
+        row$extension
+      } else {
+        r_side
+      }
+      list(
+        "error",
+        paste0(row$feature, ": "),
+        code(row$extension),
+        paste0(" speaks protocol ", row$announced, ", and "),
+        code(r_side),
+        paste0(" protocol ", row$protocols, ". Update "),
+        code(update),
+        "."
       )
-    },
-    character(1)
+    }
   )
+  do.call(line, parts)
 }

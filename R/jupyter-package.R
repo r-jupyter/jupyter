@@ -8,3 +8,6 @@ ignore_unused_imports <- function() {
   jupyter.notifications::notify
   jupyter.statusbar::status_item
 }
+
+# State of the package, such as caches.
+the <- new.env(parent = emptyenv())
