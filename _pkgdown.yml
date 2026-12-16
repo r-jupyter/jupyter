@@ -15,3 +15,9 @@ reference:
     contents:
       - jupyter_packages
       - jupyter_conflicts
+
+articles:
+  - title: Features
+    navbar: Features
+    contents:
+      - articles/errors
