@@ -1,8 +1,8 @@
 # A feature is what a notebook can do with r-jupyter, such as notifications.
-# R sends it, through a package or the kernel itself, and a frontend
-# extension shows it. The extension announces a capability through
-# jupyterlab-frontend-capabilities, with the versions of its protocol, and
-# the kernel receives the announcement (see hera::frontend_has()).
+# R sends it, through a package, and a frontend extension shows it. The
+# extension announces a capability through jupyterlab-frontend-capabilities,
+# with the versions of its protocol, and the kernel receives the
+# announcement (see hera::frontend_has()).
 #
 # A package declares the feature it provides in its DESCRIPTION, so any
 # package can join without a change to jupyter:
@@ -22,8 +22,8 @@ feature_fields <- c(
   extension = "Config/jupyter/extension"
 )
 
-# A data frame of features, with a row for each. package is NA for a
-# feature of the kernel itself, and protocols is a string, such as "1, 2".
+# A data frame of features, with a row for each. protocols is a string, such
+# as "1, 2".
 new_features <- function(
   feature = character(),
   package = character(),
@@ -37,22 +37,6 @@ new_features <- function(
     capability = as.character(capability),
     protocols = as.character(protocols),
     extension = as.character(extension)
-  )
-}
-
-# The features that jupyter declares: those of the kernel itself, which no
-# R package provides. Packages declare theirs, with the Config/jupyter/*
-# fields of their DESCRIPTION; a package's declaration replaces one here.
-#
-# jupyter.htmlwidgets joins jupyter, as a core package with its feature,
-# once it implements its new design (r-jupyter/roadmap#14).
-builtin_features <- function() {
-  new_features(
-    feature = "Errors",
-    package = NA_character_,
-    capability = "r-jupyter.errors",
-    protocols = "1",
-    extension = "jupyterlab-r-errors"
   )
 }
 
@@ -130,16 +114,11 @@ declared_features <- function(descriptions) {
 }
 
 # The features to check: those declared by the core packages, or with
-# installed = TRUE by every installed package, and jupyter's own. Sorted by
-# feature.
+# installed = TRUE by every installed package. Sorted by feature.
 jupyter_features <- function(installed = FALSE) {
   descriptions <- package_descriptions(if (!installed) core)
-  declared <- declared_features(descriptions)
-  builtin <- builtin_features()
-  builtin <- builtin[!builtin$capability %in% declared$capability, ]
-  declared <- declared[!duplicated(declared$capability), ]
-
-  features <- rbind(builtin, declared)
+  features <- declared_features(descriptions)
+  features <- features[!duplicated(features$capability), ]
   features <- features[order(features$feature), ]
   rownames(features) <- NULL
   features

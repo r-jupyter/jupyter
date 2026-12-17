@@ -6,7 +6,7 @@
 \alias{jupyter-package}
 \title{jupyter: Use R in 'Jupyter' with the 'r-jupyter' Packages}
 \description{
-Install and attach the 'r-jupyter' packages, which extend R in the 'xeus-r' 'Jupyter' kernel: notifications, the status bar and 'HTML' widgets. Each of them needs an extension of the frontend, such as 'JupyterLab', which this package checks: it says which features work in the current notebook, and how to install what is missing.
+Install and attach the 'r-jupyter' packages, which extend R in the 'xeus-r' 'Jupyter' kernel: errors, notifications, the status bar and 'HTML' widgets. Each of them needs an extension of the frontend, such as 'JupyterLab', which this package checks: it says which features work in the current notebook, and how to install what is missing.
 }
 \section{Options}{
 

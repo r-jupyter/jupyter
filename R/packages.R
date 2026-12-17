@@ -1,7 +1,9 @@
 # The packages that library(jupyter) attaches, in the order they are
-# attached.
+# attached. jupyter.htmlwidgets joins them once it implements its new design
+# (r-jupyter/roadmap#14).
 core <- c(
   "hera",
+  "jupyter.errors",
   "jupyter.notifications",
   "jupyter.statusbar"
 )
@@ -42,7 +44,7 @@ jupyter_attach <- function() {
 }
 
 is_attached <- function(packages) {
-  paste0("package:", packages) %in% search()
+  paste0("package:", packages, recycle0 = TRUE) %in% search()
 }
 
 attach_packages <- function(packages) {

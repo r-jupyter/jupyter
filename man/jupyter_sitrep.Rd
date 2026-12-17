@@ -11,7 +11,6 @@ A data frame with a row for each feature, of class
 \code{jupyter_sitrep}, which prints the report:
 \itemize{
 \item \code{feature}, \code{package}, \code{capability}, \code{extension}: as declared.
-\code{package} is \code{NA} for a feature of the kernel itself.
 \item \code{protocols}: the versions of the protocol that R speaks, as \code{"1, 2"}.
 \item \code{version}: the version of the installed package, \code{NA} if it isn't
 installed.
@@ -25,7 +24,7 @@ speaks.
 }
 \description{
 Each feature of r-jupyter, such as notifications, needs two pieces: an R
-package, or the kernel itself, where R runs, and an extension where
+package, where R runs, and an extension where
 JupyterLab runs. \code{jupyter_sitrep()} checks both, and says how to install
 what is missing:
 \itemize{

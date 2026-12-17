@@ -43,8 +43,8 @@
       print(startup)
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
-      v hera                  1.0.0     v jupyter.statusbar     1.0.0
-      v jupyter.notifications 1.0.0     
+      v hera                  1.0.0     v jupyter.notifications 1.0.0
+      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
       -- Attaching additional packages -----------------------------------------------
       v jupyter.conflicted 1.0.0
       -- In this notebook ------------------------------------------------------------
@@ -64,14 +64,14 @@
       print(one)
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
-      v hera                  1.0.0     v jupyter.statusbar     1.0.0
-      v jupyter.notifications 1.0.0     
+      v hera                  1.0.0     v jupyter.notifications 1.0.0
+      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
       i Also installed: Conflicts, with jupyter::setup("conflicted").
     Code
       print(two)
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
-      v hera                  1.0.0     v jupyter.statusbar     1.0.0
-      v jupyter.notifications 1.0.0     
+      v hera                  1.0.0     v jupyter.notifications 1.0.0
+      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
       i Also installed: Conflicts, Other, with jupyter::setup(c("conflicted", "other")).
 

@@ -21,8 +21,7 @@ announced_protocols <- function(announced, capability) {
 
 # The state of each feature, as columns added to features:
 #
-# - version: the version of its package, NA if it isn't installed or the
-#   feature is the kernel's.
+# - version: the version of its package, NA if it isn't installed.
 # - announced: the versions of the protocol that frontends announced, as
 #   "1, 2", NA when none did.
 # - connections: how many connections announced a version that R speaks.
@@ -40,9 +39,7 @@ feature_status <- function(features, state = notebook_state()) {
 
   features$version <- vapply(
     features$package,
-    function(package) {
-      if (is.na(package)) NA_character_ else package_version_string(package)
-    },
+    package_version_string,
     character(1),
     USE.NAMES = FALSE
   )
@@ -64,9 +61,7 @@ feature_status <- function(features, state = notebook_state()) {
       logical(1)
     ))
 
-    features$status[[i]] <- if (
-      !is.na(features$package[[i]]) && is.na(features$version[[i]])
-    ) {
+    features$status[[i]] <- if (is.na(features$version[[i]])) {
       "no_package"
     } else if (!state$in_kernel) {
       "no_kernel"
@@ -92,11 +87,8 @@ behind <- function(protocols, announced) {
   if (max(frontend) < min(speaks)) "extension" else "package"
 }
 
-# Where R gets a feature from: its package and version, or the kernel.
+# Where R gets a feature from: its package and version.
 feature_source <- function(package, version) {
-  if (is.na(package)) {
-    return(list("in xeus-r"))
-  }
   if (is.na(version)) list(code(package)) else list(code(package), " ", version)
 }
 
@@ -145,18 +137,17 @@ feature_line <- function(row, connections_total) {
       " is missing."
     ),
     protocol = {
-      r_side <- if (is.na(row$package)) "xeus-r" else row$package
       update <- if (behind(row$protocols, row$announced) == "extension") {
         row$extension
       } else {
-        r_side
+        row$package
       }
       list(
         "error",
         paste0(row$feature, ": "),
         code(row$extension),
         paste0(" speaks protocol ", row$announced, ", and "),
-        code(r_side),
+        code(row$package),
         paste0(" protocol ", row$protocols, ". Update "),
         code(update),
         "."

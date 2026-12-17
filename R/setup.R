@@ -88,10 +88,9 @@ setup <- function(
   invisible(c(core, additional))
 }
 
-# Whether features are core: those of the kernel itself, whose package is
-# NA, and of the core packages.
+# Whether features are core: those of the core packages.
 is_core <- function(package) {
-  is.na(package) | package %in% core
+  package %in% core
 }
 
 # The packages of features that aren't core.

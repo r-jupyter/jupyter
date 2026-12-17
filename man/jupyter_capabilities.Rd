@@ -14,9 +14,9 @@ class \code{jupyter_capabilities}:
 \item \code{capability}: its full name, as the package declares it and the
 extension announces it.
 \item \code{feature}: its name, for people.
-\item \code{package}, \code{version}: the package that offers it, \code{NA} for the kernel.
+\item \code{package}, \code{version}: the package that offers it.
 \item \code{core}: whether \code{library(jupyter)} and \code{\link[=setup]{setup()}} always attach it.
-\item \code{attached}: whether its package is attached, \code{TRUE} for the kernel.
+\item \code{attached}: whether its package is attached.
 \item \code{extension}: its frontend extension.
 \item \code{status}: \code{"ok"} when the extension works, or what is wrong, as in
 \code{\link[=jupyter_sitrep]{jupyter_sitrep()}}.
@@ -25,9 +25,9 @@ and those that frontends announced.
 }
 }
 \description{
-Lists the capabilities that the xeus-r kernel and the installed packages
-offer, such as notifications, with the package of each, and checks that
-its frontend extension works in this notebook.
+Lists the capabilities that the installed packages offer, such as
+notifications, with the package of each, and checks that its frontend
+extension works in this notebook.
 
 The names it lists are those \code{\link[=setup]{setup()}} takes. In a notebook, the list
 shows as a table; in a console, as text.
