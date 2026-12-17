@@ -25,7 +25,7 @@ test_that("declared_features() reads the Config/jupyter fields", {
 })
 
 test_that("the core packages declare the core features", {
-  features <- jupyter_features()
+  features <- package_features()
   expect_identical(features$feature, core_features()$feature)
   expect_identical(features$package, core_features()$package)
 })

@@ -57,7 +57,7 @@
 #'     `"no_extension"`, `"protocol"` (no common version), `"no_kernel"`
 #'     (R is not in xeus-r) or `"unknown"` (no frontend announced anything).
 #'
-#' @seealso [jupyter_capabilities()] for a table of what installed packages
+#' @seealso [features()] for a table of what installed packages
 #'   offer.
 #'
 #' @examples
@@ -65,7 +65,7 @@
 #' @export
 jupyter_sitrep <- function() {
   state <- notebook_state()
-  status <- feature_status(jupyter_features(installed = TRUE), state)
+  status <- feature_status(package_features(installed = TRUE), state)
   new_sitrep(status, state)
 }
 

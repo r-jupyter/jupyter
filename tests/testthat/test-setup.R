@@ -25,7 +25,7 @@ test_that("find_packages() finds packages by capability, or by name", {
 
 test_that("setup() says what it doesn't find, and attaches nothing", {
   local_mocked_bindings(
-    jupyter_features = function(installed = FALSE) {
+    package_features = function(installed = FALSE) {
       rbind(core_features(), conflicts_feature())
     },
     attach_packages = function(packages) stop("attached")
@@ -43,7 +43,7 @@ test_that("setup() says what it doesn't find, and attaches nothing", {
 test_that("setup() attaches the core packages, and those asked for", {
   attached <- NULL
   local_mocked_bindings(
-    jupyter_features = function(installed = FALSE) {
+    package_features = function(installed = FALSE) {
       rbind(core_features(), conflicts_feature())
     },
     attach_packages = function(packages) attached <<- packages,
@@ -61,7 +61,7 @@ test_that("setup() attaches the core packages, and those asked for", {
 test_that("setup() reports, unless it is silenced", {
   reports <- 0L
   local_mocked_bindings(
-    jupyter_features = function(installed = FALSE) core_features(),
+    package_features = function(installed = FALSE) core_features(),
     attach_packages = function(packages) NULL,
     inform_startup = function(startup) reports <<- reports + 1L
   )

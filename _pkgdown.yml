@@ -10,7 +10,7 @@ reference:
   - title: Start a notebook
     contents:
       - setup
-      - jupyter_capabilities
+      - features
   - title: What works in this notebook
     desc: Which features work, from the R packages to the JupyterLab extensions.
     contents:

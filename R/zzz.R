@@ -28,7 +28,7 @@ is_loading_for_tests <- function() {
 new_startup <- function(
   attached,
   state = notebook_state(),
-  features = jupyter_features(),
+  features = package_features(),
   available = new_features()
 ) {
   status <- if (state$in_kernel && state$announces) {
