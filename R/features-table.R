@@ -1,7 +1,7 @@
-#' The capabilities that installed packages offer
+#' The features that installed packages offer
 #'
 #' @description
-#' Lists the capabilities that the installed packages offer, such as
+#' Lists the features that the installed packages offer, such as
 #' notifications, with the package of each, and checks that its frontend
 #' extension works in this notebook.
 #'
@@ -12,13 +12,13 @@
 #' An extension works when the frontend announced it, with a version of its
 #' protocol that the package speaks. [jupyter_sitrep()] does the same check,
 #' with the details of the kernel and of the frontends, and says how to
-#' install what is missing, and how packages declare a capability.
+#' install what is missing, and how packages declare a feature.
 #'
-#' @returns A data frame with a row for each capability, core ones first, of
-#'   class `jupyter_capabilities`:
+#' @returns A data frame with a row for each feature, core ones first, of
+#'   class `jupyter_features`:
 #'   * `name`: its name for [setup()].
-#'   * `capability`: its full name, as the package declares it and the
-#'     extension announces it.
+#'   * `capability`: the capability behind it, as the package declares it and
+#'     the extension announces it.
 #'   * `feature`: its name, for people.
 #'   * `package`, `version`: the package that offers it.
 #'   * `core`: whether `library(jupyter)` and [setup()] always attach it.
@@ -30,13 +30,13 @@
 #'     and those that frontends announced.
 #'
 #' @examples
-#' jupyter_capabilities()
+#' features()
 #' @export
-jupyter_capabilities <- function() {
-  new_capabilities(feature_status(jupyter_features(installed = TRUE)))
+features <- function() {
+  new_features_table(feature_status(package_features(installed = TRUE)))
 }
 
-new_capabilities <- function(status) {
+new_features_table <- function(status) {
   core <- is_core(status$package)
   out <- data.frame(
     name = short_names(status$capability),
@@ -53,18 +53,18 @@ new_capabilities <- function(status) {
   )
   out <- out[order(!core, out$name), ]
   rownames(out) <- NULL
-  structure(out, class = c("jupyter_capabilities", "data.frame"))
+  structure(out, class = c("jupyter_features", "data.frame"))
 }
 
 # Whether x still has what its table needs: a subset of rows does, one of
 # columns is shown as the data frame it is.
-is_capabilities <- function(x) {
-  all(names(new_capabilities(feature_status(new_features()))) %in% names(x))
+is_features_table <- function(x) {
+  all(names(new_features_table(feature_status(new_features()))) %in% names(x))
 }
 
 #' @export
-format.jupyter_capabilities <- function(x, ...) {
-  if (!is_capabilities(x)) {
+format.jupyter_features <- function(x, ...) {
+  if (!is_features_table(x)) {
     return(format(as.data.frame(x), ...))
   }
   if (nrow(x) == 0L) {
@@ -82,15 +82,15 @@ format.jupyter_capabilities <- function(x, ...) {
   })
   rows <- trimws(do.call(paste, c(columns, sep = "  ")), "right")
   c(
-    if (any(x$core)) c(text_rule("Core capabilities"), rows[x$core]),
-    if (any(!x$core)) c(text_rule("Additional capabilities"), rows[!x$core]),
-    vapply(capabilities_hints(x), text_line, character(1))
+    if (any(x$core)) c(text_rule("Core features"), rows[x$core]),
+    if (any(!x$core)) c(text_rule("Additional features"), rows[!x$core]),
+    vapply(features_hints(x), text_line, character(1))
   )
 }
 
 #' @export
-print.jupyter_capabilities <- function(x, ...) {
-  if (!is_capabilities(x)) {
+print.jupyter_features <- function(x, ...) {
+  if (!is_features_table(x)) {
     print(as.data.frame(x), ...)
   } else {
     cli::cat_line(format(x))
@@ -99,17 +99,17 @@ print.jupyter_capabilities <- function(x, ...) {
 }
 
 #' @exportS3Method hera::mime_types
-mime_types.jupyter_capabilities <- function(x) {
-  if (is_capabilities(x)) c("text/plain", "text/html") else NextMethod()
+mime_types.jupyter_features <- function(x) {
+  if (is_features_table(x)) c("text/plain", "text/html") else NextMethod()
 }
 
 #' @exportS3Method hera::mime_bundle
-mime_bundle.jupyter_capabilities <- function(
+mime_bundle.jupyter_features <- function(
   x,
   mimetypes = hera::mime_types(x),
   ...
 ) {
-  if (!is_capabilities(x)) {
+  if (!is_features_table(x)) {
     return(NextMethod())
   }
   data <- list()
@@ -117,12 +117,12 @@ mime_bundle.jupyter_capabilities <- function(
     data[["text/plain"]] <- paste(cli::ansi_strip(format(x)), collapse = "\n")
   }
   if ("text/html" %in% mimetypes) {
-    data[["text/html"]] <- capabilities_html(x)
+    data[["text/html"]] <- features_html(x)
   }
   list(data = data, metadata = list())
 }
 
-# The state of the extension of each capability, as a line.
+# The state of the extension of each feature, as a line.
 extension_lines <- function(x) {
   lapply(seq_len(nrow(x)), function(i) {
     row <- as.list(x[i, ])
@@ -142,7 +142,7 @@ extension_lines <- function(x) {
   })
 }
 
-capabilities_hints <- function(x) {
+features_hints <- function(x) {
   c(
     available_lines(x[!x$attached & !x$core, ], "Attach ", " with "),
     if (any(x$status %in% c("no_extension", "protocol"))) {
@@ -156,7 +156,7 @@ capabilities_hints <- function(x) {
   )
 }
 
-capabilities_html <- function(x) {
+features_html <- function(x) {
   # JupyterLab aligns the cells of tables on the right.
   cell <- function(content, tag = "td") {
     sprintf("<%s style=\"text-align: left;\">%s</%s>", tag, content, tag)
@@ -196,6 +196,6 @@ capabilities_html <- function(x) {
     group("Core", x[x$core, ], c("Feature", "Package", "Extension")),
     group("Additional", x[!x$core, ]),
     "</table>",
-    vapply(capabilities_hints(x), html_line, character(1))
+    vapply(features_hints(x), html_line, character(1))
   )
 }

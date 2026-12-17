@@ -36,7 +36,7 @@
 #' @returns The names of the attached packages, core and additional,
 #'   invisibly.
 #'
-#' @seealso [jupyter_capabilities()] for what `packages` can be, and
+#' @seealso [features()] for what `packages` can be, and
 #'   [jupyter_sitrep()] for the details of each feature, and how to
 #'   install what is missing.
 #'
@@ -62,7 +62,7 @@ setup <- function(
     cli::cli_abort("{.arg quiet} must be `TRUE` or `FALSE`.")
   }
 
-  features <- jupyter_features(installed = TRUE)
+  features <- package_features(installed = TRUE)
   candidates <- additional_packages(features)
   wanted <- find_packages(packages, features)
   if (all) {
@@ -126,7 +126,7 @@ find_packages <- function(packages, features, call = rlang::caller_env()) {
       c(
         "Can't find {cli::qty(missing)}{?a package/packages} with a Jupyter feature for {.val {missing}}.",
         i = if (length(names)) {
-          "Available: {.val {names}}. See {.code jupyter::jupyter_capabilities()}."
+          "Available: {.val {names}}. See {.code jupyter::features()}."
         },
         i = "Install r-jupyter packages with {.code {install}}.",
         i = "Attach packages without a Jupyter feature with {.fn library}."

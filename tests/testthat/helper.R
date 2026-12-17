@@ -57,7 +57,7 @@ core_features <- function() {
 # The core features, whatever the installed core packages declare.
 local_core_features <- function(.env = parent.frame()) {
   local_mocked_bindings(
-    jupyter_features = function(installed = FALSE) core_features(),
+    package_features = function(installed = FALSE) core_features(),
     .env = .env
   )
 }

@@ -17,7 +17,7 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
   announced.
 - `R/sitrep.R`: `jupyter_sitrep()`, an object that shows as HTML in a
   notebook and as text in a console.
-- `R/capabilities.R`: `jupyter_capabilities()`, the table of what installed
+- `R/features-table.R`: `features()`, the table of what installed
   packages offer, with the checks of `R/status.R`.
 - `R/conflicts.R`: `jupyter_conflicts()`.
 - `R/zzz.R`: the startup message, of `library(jupyter)` and `setup()`, the
@@ -56,7 +56,7 @@ checks it.
 - Packages declare their features, with the `Config/jupyter/*` fields of
   their DESCRIPTION. jupyter declares none itself.
 - `library(jupyter)` reads only the core packages' DESCRIPTION files.
-  Reading every installed package is for `setup()`, `jupyter_capabilities()` and
+  Reading every installed package is for `setup()`, `features()` and
   `jupyter_sitrep()`.
 - Additional packages are those that declare a feature and aren't core:
   jupyter names none of them. `setup()` finds them by the capability they

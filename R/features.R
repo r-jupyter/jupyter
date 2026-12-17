@@ -115,7 +115,7 @@ declared_features <- function(descriptions) {
 
 # The features to check: those declared by the core packages, or with
 # installed = TRUE by every installed package. Sorted by feature.
-jupyter_features <- function(installed = FALSE) {
+package_features <- function(installed = FALSE) {
   descriptions <- package_descriptions(if (!installed) core)
   features <- declared_features(descriptions)
   features <- features[!duplicated(features$capability), ]

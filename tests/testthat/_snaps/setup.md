@@ -5,7 +5,7 @@
     Condition
       Error in `setup()`:
       ! Can't find a package with a Jupyter feature for "nope".
-      i Available: "conflicted". See `jupyter::jupyter_capabilities()`.
+      i Available: "conflicted". See `jupyter::features()`.
       i Install r-jupyter packages with `pak::pak("r-jupyter/jupyter.nope")`.
       i Attach packages without a Jupyter feature with `library()`.
     Code
@@ -13,7 +13,7 @@
     Condition
       Error in `setup()`:
       ! Can't find packages with a Jupyter feature for "nope" and "jupyter.other".
-      i Available: "conflicted". See `jupyter::jupyter_capabilities()`.
+      i Available: "conflicted". See `jupyter::features()`.
       i Install r-jupyter packages with `pak::pak(c("r-jupyter/jupyter.nope", "r-jupyter/jupyter.other"))`.
       i Attach packages without a Jupyter feature with `library()`.
     Code
