@@ -1,9 +1,9 @@
 #' The capabilities that installed packages offer
 #'
 #' @description
-#' Lists the capabilities that the xeus-r kernel and the installed packages
-#' offer, such as notifications, with the package of each, and checks that
-#' its frontend extension works in this notebook.
+#' Lists the capabilities that the installed packages offer, such as
+#' notifications, with the package of each, and checks that its frontend
+#' extension works in this notebook.
 #'
 #' The names it lists are those [setup()] takes. In a notebook, the list
 #' shows as a table; in a console, as text.
@@ -20,9 +20,9 @@
 #'   * `capability`: its full name, as the package declares it and the
 #'     extension announces it.
 #'   * `feature`: its name, for people.
-#'   * `package`, `version`: the package that offers it, `NA` for the kernel.
+#'   * `package`, `version`: the package that offers it.
 #'   * `core`: whether `library(jupyter)` and [setup()] always attach it.
-#'   * `attached`: whether its package is attached, `TRUE` for the kernel.
+#'   * `attached`: whether its package is attached.
 #'   * `extension`: its frontend extension.
 #'   * `status`: `"ok"` when the extension works, or what is wrong, as in
 #'     [jupyter_sitrep()].
@@ -45,7 +45,7 @@ new_capabilities <- function(status) {
     package = status$package,
     version = status$version,
     core = core,
-    attached = is.na(status$package) | is_attached(status$package),
+    attached = is_attached(status$package),
     extension = status$extension,
     status = status$status,
     protocols = status$protocols,
@@ -74,7 +74,7 @@ format.jupyter_capabilities <- function(x, ...) {
   columns <- list(
     x$name,
     x$feature,
-    capability_source(x$package, x$version),
+    paste(x$package, x$version),
     vapply(states, text_line, character(1))
   )
   columns <- lapply(columns, function(column) {
@@ -122,10 +122,6 @@ mime_bundle.jupyter_capabilities <- function(
   list(data = data, metadata = list())
 }
 
-capability_source <- function(package, version) {
-  ifelse(is.na(package), "xeus-r", paste(package, version))
-}
-
 # The state of the extension of each capability, as a line.
 extension_lines <- function(x) {
   lapply(seq_len(nrow(x)), function(i) {
@@ -138,8 +134,7 @@ extension_lines <- function(x) {
       protocol = if (behind(row$protocols, row$announced) == "extension") {
         line("error", extension, " needs an update")
       } else {
-        package <- if (is.na(row$package)) "xeus-r" else row$package
-        line("error", extension, " needs a newer ", code(package))
+        line("error", extension, " needs a newer ", code(row$package))
       },
       unknown = line("info", extension, ", not known yet"),
       line("neutral", extension, ", not checked")
@@ -167,11 +162,6 @@ capabilities_html <- function(x) {
     sprintf("<%s style=\"text-align: left;\">%s</%s>", tag, content, tag)
   }
   rows <- function(x) {
-    package <- ifelse(
-      is.na(x$package),
-      "xeus-r",
-      html_package(x$package, x$version)
-    )
     extension <- vapply(
       extension_lines(x),
       function(line) paste0(html_icon(line$kind), html_parts(line$parts)),
@@ -181,7 +171,7 @@ capabilities_html <- function(x) {
       "<tr>",
       cell(sprintf("<code>%s</code>", html_escape(x$name))),
       cell(html_escape(x$feature)),
-      cell(package),
+      cell(html_package(x$package, x$version)),
       cell(extension),
       "</tr>",
       collapse = ""

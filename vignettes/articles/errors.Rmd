@@ -6,7 +6,7 @@ title: "Errors as panels"
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 ```
 
-Errors is one of jupyter's core features. It has no R package: the
+Errors is one of jupyter's core features. Panels need no R package: the
 [xeus-r](https://github.com/jupyter-xeus/xeus-r) kernel sends the structure
 of each error, and
 [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors), a
@@ -41,7 +41,7 @@ jupyter.pkgdown::jupyterlab_screenshot(
 
 | Feature | Errors |
 | --- | --- |
-| R side | the xeus-r kernel, 1.0.0 or later |
+| R side | the xeus-r kernel, 1.0.0 or later, and `jupyter.errors` |
 | JupyterLab extension | `jupyterlab-r-errors` |
 | Capability | `r-jupyter.errors` |
 | Protocols | 1 |
@@ -54,9 +54,11 @@ pip install jupyterlab-r-errors
 
 Or every r-jupyter extension at once, with `pip install jupyterlab-r`.
 
-Unlike the other features, Errors is declared by jupyter itself rather than
-by a package's `DESCRIPTION`, since no R package provides it.
-`jupyter_sitrep()` reports it as working when the kernel is xeus-r and
+[jupyter.errors](https://github.com/r-jupyter/jupyter.errors) declares the
+feature, and shows errors from R: `last_error()` shows the last error again,
+and `show_error()` one that code caught.
+
+`jupyter_sitrep()` reports Errors as working when the kernel is xeus-r and
 JupyterLab announces `r-jupyter.errors` through
 [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities).
 

@@ -16,6 +16,9 @@ attaches:
 
 - [hera](https://github.com/r-jupyter/hera), through which R packages talk
   to the kernel: `display()`, `clear_output()`, comms;
+- [jupyter.errors](https://github.com/r-jupyter/jupyter.errors): the last
+  error again, with `last_error()`, and errors that code catches, with
+  `show_error()`;
 - [jupyter.notifications](https://github.com/r-jupyter/jupyter.notifications):
   notifications, with `notify()`;
 - [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar): items
@@ -26,7 +29,7 @@ Its core features, whose extensions
 
 | Feature | Where R has it | JupyterLab extension |
 | --- | --- | --- |
-| Errors as panels, with their causes and backtrace | the kernel, [xeus-r](https://github.com/jupyter-xeus/xeus-r) | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| Errors as panels, with their causes and backtrace | the kernel, and jupyter.errors | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
 | Notifications | jupyter.notifications | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Items in the status bar | jupyter.statusbar | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 

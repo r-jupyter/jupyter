@@ -2,7 +2,7 @@
 #'
 #' @description
 #' Each feature of r-jupyter, such as notifications, needs two pieces: an R
-#' package, or the kernel itself, where R runs, and an extension where
+#' package, where R runs, and an extension where
 #' JupyterLab runs. `jupyter_sitrep()` checks both, and says how to install
 #' what is missing:
 #'
@@ -47,7 +47,6 @@
 #' @returns A data frame with a row for each feature, of class
 #'   `jupyter_sitrep`, which prints the report:
 #'   * `feature`, `package`, `capability`, `extension`: as declared.
-#'     `package` is `NA` for a feature of the kernel itself.
 #'   * `protocols`: the versions of the protocol that R speaks, as `"1, 2"`.
 #'   * `version`: the version of the installed package, `NA` if it isn't
 #'     installed.
@@ -258,7 +257,6 @@ install_commands <- function(status) {
   packages <- status$package[
     status$status == "no_package" | is_behind("package")
   ]
-  packages <- packages[!is.na(packages)]
 
   list(
     python = if (length(extensions)) {

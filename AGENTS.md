@@ -12,7 +12,7 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 - `R/setup.R`: `setup()`, which attaches the core packages and additional
   ones, and reports both.
 - `R/features.R`: features, declared by packages in their DESCRIPTION
-  (`Config/jupyter/*`), and those jupyter declares itself.
+  (`Config/jupyter/*`).
 - `R/status.R`: whether each feature works, from what the frontends
   announced.
 - `R/sitrep.R`: `jupyter_sitrep()`, an object that shows as HTML in a
@@ -54,8 +54,7 @@ checks it.
   frontend announces a version of its protocol that R speaks. Versions are
   shown, never compared.
 - Packages declare their features, with the `Config/jupyter/*` fields of
-  their DESCRIPTION. `builtin_features()` holds only the kernel's own
-  features, which no R package provides: Errors.
+  their DESCRIPTION. jupyter declares none itself.
 - `library(jupyter)` reads only the core packages' DESCRIPTION files.
   Reading every installed package is for `setup()`, `jupyter_capabilities()` and
   `jupyter_sitrep()`.
@@ -84,6 +83,6 @@ https://r-jupyter.github.io/jupyter/, built by pkgdown with the r-jupyter
 template, [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown),
 and published by the pkgdown workflow from main. `_pkgdown.yml` holds only
 what is this package's own: its URL, reference sections and articles.
-`vignettes/articles/errors.Rmd` documents the Errors feature, which no R
-package provides; its screenshots come from jupyterlab-r-errors'
+`vignettes/articles/errors.Rmd` documents the Errors feature, until
+jupyter.errors has a site; its screenshots come from jupyterlab-r-errors'
 `docs/images/`.

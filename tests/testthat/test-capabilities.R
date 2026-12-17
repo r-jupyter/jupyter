@@ -19,7 +19,10 @@ test_that("jupyter_capabilities() lists what packages offer, core first", {
   expect_identical(x$capability[[4]], "r-jupyter.conflicted")
   expect_identical(x$core, c(TRUE, TRUE, TRUE, FALSE))
   expect_identical(x$attached, c(TRUE, TRUE, TRUE, FALSE))
-  expect_identical(x$package[c(1, 4)], c(NA, "jupyter.conflicted"))
+  expect_identical(
+    x$package[c(1, 4)],
+    c("jupyter.errors", "jupyter.conflicted")
+  )
   expect_identical(unique(x$status), "no_kernel")
   expect_snapshot(print(x))
 })
