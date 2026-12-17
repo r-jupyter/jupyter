@@ -231,16 +231,20 @@ by_group <- function(x, package) {
 }
 
 # The features that setup() could add, and how.
-available_lines <- function(available) {
+available_lines <- function(
+  available,
+  before = "Also installed: ",
+  after = ", with "
+) {
   if (nrow(available) == 0L) {
     return(list())
   }
   names <- short_names(available$capability)
   list(line(
     "info",
-    "Also installed: ",
+    before,
     paste(available$feature, collapse = ", "),
-    ", with ",
+    after,
     code(paste0("jupyter::setup(", character_code(names), ")")),
     "."
   ))

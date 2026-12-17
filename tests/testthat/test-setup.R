@@ -1,12 +1,3 @@
-conflicts_feature <- function() {
-  feature(
-    feature = "Conflicts",
-    package = "jupyter.conflicted",
-    capability = "r-jupyter.conflicted",
-    extension = "jupyterlab-r-conflicted"
-  )
-}
-
 test_that("find_packages() finds packages by capability, or by name", {
   features <- rbind(
     core_features(),

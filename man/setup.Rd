@@ -58,6 +58,7 @@ jupyter::setup(quiet = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
+\code{\link[=jupyter_capabilities]{jupyter_capabilities()}} for what \code{packages} can be, and
 \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} for the details of each feature, and how to
 install what is missing.
 }

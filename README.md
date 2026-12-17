@@ -59,6 +59,12 @@ too, and says which features are core and which are additional:
 installed packages offer. `jupyter::setup(all = TRUE)` attaches them all.
 `jupyter::setup(quiet = TRUE)` attaches packages without the report.
 
+`jupyter_capabilities()` lists what `setup()` can attach: the capabilities
+that installed packages offer, and whether the extension of each works in the
+notebook:
+
+![jupyter_capabilities() in JupyterLab: a table of core and additional capabilities, with their packages and extensions](man/figures/capabilities.png)
+
 ## What works in this notebook
 
 Each feature needs two pieces: an R package where the kernel runs, and an

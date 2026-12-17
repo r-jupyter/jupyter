@@ -58,6 +58,9 @@
 #'     `"no_extension"`, `"protocol"` (no common version), `"no_kernel"`
 #'     (R is not in xeus-r) or `"unknown"` (no frontend announced anything).
 #'
+#' @seealso [jupyter_capabilities()] for a table of what installed packages
+#'   offer.
+#'
 #' @examples
 #' jupyter_sitrep()
 #' @export

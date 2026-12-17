@@ -73,3 +73,7 @@ installs it.
 \examples{
 jupyter_sitrep()
 }
+\seealso{
+\code{\link[=jupyter_capabilities]{jupyter_capabilities()}} for a table of what installed packages
+offer.
+}

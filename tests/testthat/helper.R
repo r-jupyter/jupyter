@@ -57,3 +57,13 @@ local_core_features <- function(.env = parent.frame()) {
     .env = .env
   )
 }
+
+# An additional feature.
+conflicts_feature <- function() {
+  feature(
+    feature = "Conflicts",
+    package = "jupyter.conflicted",
+    capability = "r-jupyter.conflicted",
+    extension = "jupyterlab-r-conflicted"
+  )
+}
