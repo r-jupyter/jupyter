@@ -57,7 +57,8 @@ checks it.
 - `library(jupyter)` reads only the core packages' DESCRIPTION files.
   Reading every installed package is for `setup()` and `jupyter_sitrep()`.
 - Additional packages are those that declare a feature and aren't core:
-  jupyter names none of them. `setup()` attaches only those asked for, so
+  jupyter names none of them. `setup()` finds them by the capability they
+  declare, not by how their name is made. `setup()` attaches only those asked for, so
   that a notebook doesn't depend on what else is installed, and never
   installs any.
 - Without a kernel, or before any frontend announced, nothing is reported

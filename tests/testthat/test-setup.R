@@ -7,21 +7,29 @@ conflicts_feature <- function() {
   )
 }
 
-test_that("find_packages() finds packages with or without their prefix", {
-  candidates <- c("jupyter.conflicted", "other")
-  expect_identical(find_packages("conflicted", candidates), candidates[[1]])
-  expect_identical(
-    find_packages(c("other", "jupyter.conflicted", "conflicted"), candidates),
-    c("other", "jupyter.conflicted")
+test_that("find_packages() finds packages by capability, or by name", {
+  features <- rbind(
+    core_features(),
+    # A package that would be found first if names came first.
+    feature(feature = "C", package = "conflicted", capability = "acme.c"),
+    conflicts_feature(),
+    feature(feature = "Viewer", package = "acme", capability = "acme.viewer")
   )
-  expect_identical(find_packages(character(), candidates), character())
+  expect_identical(find_packages("conflicted", features), "jupyter.conflicted")
+  expect_identical(
+    find_packages("r-jupyter.conflicted", features),
+    "jupyter.conflicted"
+  )
+  expect_identical(
+    find_packages(c("acme.viewer", "jupyter.conflicted", "acme"), features),
+    c("acme", "jupyter.conflicted")
+  )
+  expect_identical(find_packages(character(), features), character())
   # Core packages are attached anyway.
   expect_identical(
-    find_packages(c("hera", "statusbar"), candidates),
+    find_packages(c("hera", "statusbar", "errors"), features),
     character()
   )
-  # The exact name first.
-  expect_identical(find_packages("a", c("jupyter.a", "a")), "a")
 })
 
 test_that("setup() says what it doesn't find, and attaches nothing", {

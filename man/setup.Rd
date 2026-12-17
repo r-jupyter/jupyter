@@ -11,9 +11,10 @@ setup(
 )
 }
 \arguments{
-\item{packages}{A character vector of additional packages to attach. The
-\code{jupyter.} prefix of their names is optional: \code{"conflicted"} is
-jupyter.conflicted.}
+\item{packages}{A character vector of additional packages to attach, by
+the capability they declare: \code{"conflicted"} is the package that declares
+\code{r-jupyter.conflicted}, jupyter.conflicted. The \code{r-jupyter.} prefix is
+optional. The names of packages work too.}
 
 \item{all}{Whether to attach every installed package that declares a
 feature. The same notebook may then attach other packages on another

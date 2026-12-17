@@ -24,9 +24,10 @@
 #' see those given to `setup()`. Attach them with `library()` if you rely on
 #' such a tool.
 #'
-#' @param packages A character vector of additional packages to attach. The
-#'   `jupyter.` prefix of their names is optional: `"conflicted"` is
-#'   jupyter.conflicted.
+#' @param packages A character vector of additional packages to attach, by
+#'   the capability they declare: `"conflicted"` is the package that declares
+#'   `r-jupyter.conflicted`, jupyter.conflicted. The `r-jupyter.` prefix is
+#'   optional. The names of packages work too.
 #' @param all Whether to attach every installed package that declares a
 #'   feature. The same notebook may then attach other packages on another
 #'   computer.
@@ -62,7 +63,7 @@ setup <- function(
 
   features <- jupyter_features(installed = TRUE)
   candidates <- additional_packages(features)
-  wanted <- find_packages(packages, candidates)
+  wanted <- find_packages(packages, features)
   if (all) {
     wanted <- union(wanted, candidates)
   }
@@ -97,22 +98,28 @@ additional_packages <- function(features) {
   unique(features$package[!is_core(features$package)])
 }
 
-# The names of packages without the prefix that setup() adds.
-short_names <- function(packages) {
-  sub("^jupyter[.]", "", packages)
+# The names of capabilities for setup(), without r-jupyter's prefix.
+short_names <- function(capabilities) {
+  sub("^r-jupyter[.]", "", capabilities)
 }
 
-# The candidates that the user names, with or without their prefix. Core
+# The additional packages that the user asks for, by the capability of their
+# feature, with or without r-jupyter's prefix, or by their own name. Core
 # packages are always attached: naming them is fine.
-find_packages <- function(packages, candidates, call = rlang::caller_env()) {
-  packages <- packages[!packages %in% c("jupyter", core, short_names(core))]
-  index <- match(packages, candidates)
-  short <- is.na(index)
-  index[short] <- match(packages[short], short_names(candidates))
+find_packages <- function(packages, features, call = rlang::caller_env()) {
+  packages <- packages[!packages %in% c("jupyter", core)]
+  index <- match(packages, features$capability)
+  index <- ifelse(
+    is.na(index),
+    match(packages, short_names(features$capability)),
+    index
+  )
+  index <- ifelse(is.na(index), match(packages, features$package), index)
 
   missing <- packages[is.na(index)]
   if (length(missing)) {
-    prefixed <- paste0("jupyter.", short_names(missing))
+    candidates <- additional_packages(features)
+    prefixed <- paste0("jupyter.", sub("^(r-)?jupyter[.]", "", missing))
     install <- pak_call(paste0("r-jupyter/", prefixed))
     cli::cli_abort(
       c(
@@ -126,7 +133,8 @@ find_packages <- function(packages, candidates, call = rlang::caller_env()) {
       call = call
     )
   }
-  unique(candidates[index])
+  found <- features$package[index]
+  unique(found[!is_core(found)])
 }
 
 pak_call <- function(packages) {

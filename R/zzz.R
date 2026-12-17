@@ -235,13 +235,13 @@ available_lines <- function(available) {
   if (nrow(available) == 0L) {
     return(list())
   }
-  packages <- unique(short_names(available$package))
+  names <- short_names(available$capability)
   list(line(
     "info",
     "Also installed: ",
     paste(available$feature, collapse = ", "),
     ", with ",
-    code(paste0("jupyter::setup(", character_code(packages), ")")),
+    code(paste0("jupyter::setup(", character_code(names), ")")),
     "."
   ))
 }
