@@ -25,8 +25,9 @@
 #' a console, as text.
 #'
 #' @section Features of other packages:
-#' Any package can declare the feature it provides, in its DESCRIPTION,
-#' and `jupyter_sitrep()` checks it when it is installed:
+#' Any package can declare the feature it provides, in its DESCRIPTION.
+#' `jupyter_sitrep()` checks it when it is installed, and [setup()] can
+#' attach it:
 #'
 #' ```
 #' Config/jupyter/feature: Status bar
@@ -56,6 +57,9 @@
 #'   * `status`: `"ok"`, or what is missing: `"no_package"`,
 #'     `"no_extension"`, `"protocol"` (no common version), `"no_kernel"`
 #'     (R is not in xeus-r) or `"unknown"` (no frontend announced anything).
+#'
+#' @seealso [jupyter_capabilities()] for a table of what installed packages
+#'   offer.
 #'
 #' @examples
 #' jupyter_sitrep()
@@ -270,16 +274,7 @@ install_commands <- function(status) {
         paste0("r-jupyter/", packages),
         packages
       )
-      quoted <- encodeString(remotes, quote = "\"")
-      paste0(
-        "pak::pak(",
-        if (length(quoted) == 1L) {
-          quoted
-        } else {
-          paste0("c(", paste(quoted, collapse = ", "), ")")
-        },
-        ")"
-      )
+      pak_call(remotes)
     }
   )
 }

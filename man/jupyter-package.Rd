@@ -13,14 +13,16 @@ Install and attach the 'r-jupyter' packages, which extend R in the 'xeus-r' 'Jup
 \itemize{
 \item \code{jupyter.quiet}: \code{TRUE} attaches the packages without the startup
 message of \code{library(jupyter)}, as \code{tidyverse.quiet} does. Set it in
-\code{.Rprofile} for every session. \code{suppressPackageStartupMessages()}
-silences it for one call. \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} still reports everything.
+\code{.Rprofile} for every session. It is also the default of the \code{quiet}
+argument of \code{\link[=setup]{setup()}}. \code{suppressPackageStartupMessages()} silences it
+for one call. \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} still reports everything.
 }
 }
 
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://r-jupyter.github.io/jupyter/}
   \item \url{https://github.com/r-jupyter/jupyter}
   \item Report bugs at \url{https://github.com/r-jupyter/jupyter/issues}
 }

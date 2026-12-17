@@ -50,8 +50,9 @@ a console, as text.
 }
 \section{Features of other packages}{
 
-Any package can declare the feature it provides, in its DESCRIPTION,
-and \code{jupyter_sitrep()} checks it when it is installed:
+Any package can declare the feature it provides, in its DESCRIPTION.
+\code{jupyter_sitrep()} checks it when it is installed, and \code{\link[=setup]{setup()}} can
+attach it:
 
 \if{html}{\out{<div class="sourceCode">}}\preformatted{Config/jupyter/feature: Status bar
 Config/jupyter/capability: r-jupyter.statusbar
@@ -71,4 +72,8 @@ installs it.
 
 \examples{
 jupyter_sitrep()
+}
+\seealso{
+\code{\link[=jupyter_capabilities]{jupyter_capabilities()}} for a table of what installed packages
+offer.
 }

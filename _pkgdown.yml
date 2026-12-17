@@ -7,6 +7,10 @@ template:
   bootstrap: 5
 
 reference:
+  - title: Start a notebook
+    contents:
+      - setup
+      - jupyter_capabilities
   - title: What works in this notebook
     desc: Which features work, from the R packages to the JupyterLab extensions.
     contents:

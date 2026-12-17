@@ -11,8 +11,8 @@ A list, by function name, of the attached packages that export
 it, the one that R finds first first, with class \code{jupyter_conflicts}.
 }
 \description{
-Lists the functions of the attached r-jupyter packages that another
-attached package masks, or that mask another package's. For example,
+Lists the functions of the attached r-jupyter packages, core and
+additional (see \code{\link[=setup]{setup()}}), that another attached package masks, or that mask another package's. For example,
 hera and IRdisplay both export \code{display()}. Use \code{pkg::fun()} to call the
 one you mean.
 }

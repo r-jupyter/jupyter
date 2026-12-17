@@ -10,11 +10,15 @@ announce <- function(kernel, ..., connection = NULL) {
   )
 }
 
-# Fixed versions, so snapshots don't change with the installed packages.
+# Fixed versions, and no conflicts, so snapshots don't change with the
+# installed packages, nor with testthat, which has a setup() too.
 local_versions <- function(.env = parent.frame()) {
   local_mocked_bindings(
     package_version_string = function(package) {
       if (package == "not.installed") NA_character_ else "1.0.0"
+    },
+    find_conflicts = function(packages) {
+      structure(list(), class = "jupyter_conflicts")
     },
     .env = .env
   )
@@ -51,5 +55,15 @@ local_core_features <- function(.env = parent.frame()) {
   local_mocked_bindings(
     jupyter_features = function(installed = FALSE) core_features(),
     .env = .env
+  )
+}
+
+# An additional feature.
+conflicts_feature <- function() {
+  feature(
+    feature = "Conflicts",
+    package = "jupyter.conflicted",
+    capability = "r-jupyter.conflicted",
+    extension = "jupyterlab-r-conflicted"
   )
 }
