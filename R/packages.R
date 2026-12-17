@@ -15,7 +15,8 @@ core <- c(
 #' @param include_self Whether to include jupyter itself.
 #' @returns A character vector of package names.
 #'
-#' @seealso [jupyter_sitrep()] for the features that work in the current
+#' @seealso [setup()] to attach them with additional packages, and
+#'   [jupyter_sitrep()] for the features that work in the current
 #'   notebook.
 #'
 #' @examples
@@ -37,7 +38,15 @@ package_version_string <- function(package) {
 # Attaches the core packages that aren't attached yet, from the library
 # where they are loaded if they are, and returns their names.
 jupyter_attach <- function() {
-  to_attach <- core[!paste0("package:", core) %in% search()]
+  attach_packages(core)
+}
+
+is_attached <- function(packages) {
+  paste0("package:", packages) %in% search()
+}
+
+attach_packages <- function(packages) {
+  to_attach <- packages[!is_attached(packages)]
   suppressPackageStartupMessages(
     lapply(to_attach, attach_from_same_library)
   )

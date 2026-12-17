@@ -1,7 +1,7 @@
 #' Conflicts between the r-jupyter packages and others
 #'
-#' Lists the functions of the attached r-jupyter packages that another
-#' attached package masks, or that mask another package's. For example,
+#' Lists the functions of the attached r-jupyter packages, core and
+#' additional (see [setup()]), that another attached package masks, or that mask another package's. For example,
 #' hera and IRdisplay both export `display()`. Use `pkg::fun()` to call the
 #' one you mean.
 #'
@@ -12,8 +12,15 @@
 #' jupyter_conflicts()
 #' @export
 jupyter_conflicts <- function() {
+  attached <- sub("^package:", "", grep("^package:", search(), value = TRUE))
+  features <- declared_features(package_descriptions(attached))
+  find_conflicts(c(jupyter_packages(), additional_packages(features)))
+}
+
+# The conflicts of these packages with any attached package.
+find_conflicts <- function(packages) {
   envs <- grep("^package:", search(), value = TRUE)
-  ours <- paste0("package:", jupyter_packages())
+  ours <- paste0("package:", packages)
   # Only the exports of our packages: devtools::load_all() also puts its
   # own versions of base functions in the package's environment.
   objects <- lapply(envs, function(env) {

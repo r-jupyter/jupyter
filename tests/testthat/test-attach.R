@@ -114,7 +114,7 @@ test_that("jupyter.quiet attaches without the startup message", {
   }
 
   loud <- attach_jupyter(FALSE)
-  expect_match(paste(loud$stderr, collapse = "\n"), "Attaching r-jupyter")
+  expect_match(paste(loud$stderr, collapse = "\n"), "Attaching core r-jupyter")
 
   quiet <- attach_jupyter(TRUE)
   expect_identical(quiet$stderr, character())

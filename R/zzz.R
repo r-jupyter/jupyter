@@ -1,4 +1,7 @@
 .onAttach <- function(libname, pkgname) {
+  if (isTRUE(the$in_setup)) {
+    return()
+  }
   attached <- jupyter_attach()
   if (is_quiet() || is_loading_for_tests()) {
     return()
@@ -19,11 +22,17 @@ is_loading_for_tests <- function() {
   !interactive() && identical(Sys.getenv("DEVTOOLS_LOAD"), "jupyter")
 }
 
-# The startup message of library(jupyter): the packages it attached, what
-# works in this notebook, and the conflicts.
-new_startup <- function(attached, state = notebook_state()) {
+# The startup message of library(jupyter) and setup(): the packages they
+# attached, what works in this notebook, and the conflicts. From setup(),
+# also the features of installed packages that aren't attached.
+new_startup <- function(
+  attached,
+  state = notebook_state(),
+  features = jupyter_features(),
+  available = new_features()
+) {
   status <- if (state$in_kernel && state$announces) {
-    feature_status(jupyter_features(), state)
+    feature_status(features, state)
   }
   structure(
     list(
@@ -34,7 +43,8 @@ new_startup <- function(attached, state = notebook_state()) {
       version = package_version_string("jupyter"),
       state = state,
       status = status,
-      conflicts = jupyter_conflicts()
+      available = available,
+      conflicts = find_conflicts(union(jupyter_packages(), attached))
     ),
     class = "jupyter_startup"
   )
@@ -79,6 +89,7 @@ format.jupyter_startup <- function(x, ...) {
   c(
     attached_text(x),
     notebook_text(x),
+    vapply(available_lines(x$available), text_line, character(1)),
     format(x$conflicts)
   )
 }
@@ -111,14 +122,26 @@ mime_bundle.jupyter_startup <- function(
 }
 
 attached_text <- function(x) {
-  attached <- x$attached
+  is_core <- is_core(names(x$attached))
+  c(
+    packages_text(
+      x$attached[is_core],
+      "Attaching core r-jupyter packages",
+      paste("jupyter", x$version)
+    ),
+    packages_text(
+      x$attached[!is_core],
+      "Attaching additional packages",
+      columns = 1L
+    )
+  )
+}
+
+packages_text <- function(attached, title, right = "", columns = 2L) {
   if (length(attached) == 0L) {
     return(character())
   }
-  header <- text_rule(
-    left = cli::style_bold("Attaching r-jupyter packages"),
-    right = paste("jupyter", x$version)
-  )
+  header <- text_rule(left = cli::style_bold(title), right = right)
   packages <- paste0(
     cli::col_green(cli::symbol$tick),
     " ",
@@ -126,6 +149,9 @@ attached_text <- function(x) {
     " ",
     format(attached)
   )
+  if (columns == 1L) {
+    return(c(header, packages))
+  }
   if (length(packages) %% 2L == 1L) {
     packages <- c(packages, "")
   }
@@ -133,8 +159,9 @@ attached_text <- function(x) {
   c(header, paste0(packages[half], "     ", packages[-half]))
 }
 
-# What works in this notebook, from the core packages' features only:
-# reading every installed DESCRIPTION is for jupyter_sitrep().
+# What works in this notebook. library(jupyter) checks the core packages'
+# features only: reading every installed DESCRIPTION is for setup() and
+# jupyter_sitrep().
 notebook_lines <- function(x) {
   if (is.null(x$status)) {
     return(NULL)
@@ -150,7 +177,7 @@ notebook_lines <- function(x) {
   status <- x$status
   ok <- status$status == "ok"
   list(
-    working = status$feature[ok],
+    working = status[ok, ],
     others = feature_lines(status[!ok, ], length(x$state$frontends)),
     hint = if (!all(ok)) {
       line(
@@ -172,57 +199,120 @@ notebook_text <- function(x) {
   if (is.null(lines$working)) {
     return(c(header, vapply(lines, text_line, character(1))))
   }
-  c(
-    header,
-    if (length(lines$working)) {
+  groups <- by_group(lines$working$feature, lines$working$package)
+  working <- vapply(
+    groups,
+    function(features) {
       paste(
-        paste(cli::col_green(cli::symbol$tick), lines$working),
+        paste(cli::col_green(cli::symbol$tick), features),
         collapse = "    "
       )
     },
+    character(1)
+  )
+  # The core features need no label when there are no others.
+  if (any(!is_core(x$status$package))) {
+    working <- paste0(format(paste0(names(groups), ":")), " ", working)
+  }
+  c(
+    header,
+    unname(working),
     vapply(lines$others, text_line, character(1)),
     if (!is.null(lines$hint)) text_line(lines$hint)
   )
 }
 
+# x, split into Core and Additional by the packages it comes from, without
+# the empty ones.
+by_group <- function(x, package) {
+  core <- is_core(package)
+  groups <- list(Core = x[core], Additional = x[!core])
+  groups[lengths(groups) > 0L]
+}
+
+# The features that setup() could add, and how.
+available_lines <- function(available) {
+  if (nrow(available) == 0L) {
+    return(list())
+  }
+  packages <- unique(short_names(available$package))
+  list(line(
+    "info",
+    "Also installed: ",
+    paste(available$feature, collapse = ", "),
+    ", with ",
+    code(paste0("jupyter::setup(", character_code(packages), ")")),
+    "."
+  ))
+}
+
 startup_html <- function(x) {
-  attached <- x$attached
   header <- paste0(
     "<div><strong>r-jupyter</strong> ",
     html_muted(paste("jupyter", html_escape(x$version))),
-    if (length(attached)) {
-      paste0(
-        html_muted(" \u00b7 attached "),
-        paste(
-          html_package(names(attached), attached),
-          collapse = html_muted(", ")
-        )
-      )
-    },
     "</div>"
   )
 
+  # The core features that work, then the additional packages, one per line,
+  # with theirs. The core packages are always the same: only
+  # jupyter_sitrep() details them.
   lines <- notebook_lines(x)
-  notebook <- if (is.null(lines)) {
-    character()
-  } else if (is.null(lines$working)) {
-    vapply(lines, html_line, character(1))
-  } else {
-    c(
-      if (length(lines$working)) {
-        paste0(
-          "<div>",
-          paste(
-            paste0(html_icon("ok"), html_escape(lines$working)),
-            collapse = "&ensp;&ensp;"
-          ),
-          "</div>"
+  working <- lines$working
+  core <- working$feature[is_core(working$package)]
+  additional <- x$attached[!is_core(names(x$attached))]
+  rows <- c(
+    if (length(core)) html_group("Core", html_working(core)),
+    if (length(additional)) {
+      html_group(
+        "Additional",
+        vapply(
+          names(additional),
+          function(package) {
+            features <- working$feature[working$package %in% package]
+            paste(
+              c(
+                if (length(features)) html_working(features),
+                html_package(package, additional[[package]])
+              ),
+              collapse = html_muted(" \u00b7 ")
+            )
+          },
+          character(1)
         )
-      },
-      vapply(lines$others, html_line, character(1)),
-      if (!is.null(lines$hint)) html_line(lines$hint)
-    )
-  }
+      )
+    }
+  )
 
-  html_report(html_with_peacock(header, notebook, conflicts_html(x$conflicts)))
+  others <- if (is.null(lines$working)) {
+    lines
+  } else {
+    c(lines$others, if (!is.null(lines$hint)) list(lines$hint))
+  }
+  others <- c(others, available_lines(x$available))
+
+  html_report(html_with_peacock(
+    header,
+    rows,
+    vapply(others, html_line, character(1)),
+    conflicts_html(x$conflicts)
+  ))
+}
+
+html_working <- function(features) {
+  paste(
+    paste0(html_icon("ok"), html_escape(features)),
+    collapse = "&ensp;&ensp;"
+  )
+}
+
+# A label, and its lines on its right.
+html_group <- function(group, lines) {
+  paste0(
+    "<div style=\"display: flex;\">",
+    "<div style=\"flex: none; width: 6.5em; font-weight: 600;\">",
+    group,
+    " </div><div>",
+    paste0("<div>", lines, "</div>", collapse = ""),
+    "</div></div>"
+  )
 }

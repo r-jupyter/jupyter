@@ -9,6 +9,8 @@ as tidyverse does, and checks which features work in the current notebook.
 Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 
 - `R/packages.R`: the core packages, `jupyter_packages()`, attaching them.
+- `R/setup.R`: `setup()`, which attaches the core packages and additional
+  ones, and reports both.
 - `R/features.R`: features, declared by packages in their DESCRIPTION
   (`Config/jupyter/*`), and those jupyter declares itself.
 - `R/status.R`: whether each feature works, from what the frontends
@@ -16,7 +18,8 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 - `R/sitrep.R`: `jupyter_sitrep()`, an object that shows as HTML in a
   notebook and as text in a console.
 - `R/conflicts.R`: `jupyter_conflicts()`.
-- `R/zzz.R`: the startup message, the same two ways.
+- `R/zzz.R`: the startup message, of `library(jupyter)` and `setup()`, the
+  same two ways.
 - `R/report.R`: messages written once, as lines of parts, and shown as text
   or HTML.
 - `inst/peacock.svg`: the peacock of the startup message, r-jupyter's
@@ -52,7 +55,11 @@ checks it.
   their DESCRIPTION. `builtin_features()` holds only the kernel's own
   features, which no R package provides: Errors.
 - `library(jupyter)` reads only the core packages' DESCRIPTION files.
-  Reading every installed package is for `jupyter_sitrep()`.
+  Reading every installed package is for `setup()` and `jupyter_sitrep()`.
+- Additional packages are those that declare a feature and aren't core:
+  jupyter names none of them. `setup()` attaches only those asked for, so
+  that a notebook doesn't depend on what else is installed, and never
+  installs any.
 - Without a kernel, or before any frontend announced, nothing is reported
   missing: the kernel doesn't know.
 - In a notebook, reports show as HTML, through hera's `mime_bundle()`

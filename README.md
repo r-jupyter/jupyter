@@ -41,6 +41,24 @@ More join them once they implement their designs:
   outputs, such as `jupyter_sitrep()` in the startup message
   ([r-jupyter/roadmap#16](https://github.com/r-jupyter/roadmap/issues/16)).
 
+## Additional packages
+
+Any installed package can offer a feature of its own. `setup()` attaches the
+core packages, as `library(jupyter)` does, and those you ask for:
+
+```r
+jupyter::setup("conflicted")
+```
+
+attaches [jupyter.conflicted](https://github.com/r-jupyter/jupyter.conflicted)
+too, and says which features are core and which are additional:
+
+![jupyter::setup("conflicted") in JupyterLab: errors, notifications and the status bar as core features, and conflicts as an additional one](man/figures/setup.png)
+
+`jupyter::setup()` attaches the core packages only, and lists what other
+installed packages offer. `jupyter::setup(all = TRUE)` attaches them all.
+`jupyter::setup(quiet = TRUE)` attaches packages without the report.
+
 ## What works in this notebook
 
 Each feature needs two pieces: an R package where the kernel runs, and an
@@ -51,7 +69,7 @@ The kernel knows what R has, and through
 [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
 what the frontend has. So `library(jupyter)` says what works in the notebook:
 
-![library(jupyter) in JupyterLab: the peacock of r-jupyter, the attached packages, and errors, notifications and the status bar working](man/figures/startup.png)
+![library(jupyter) in JupyterLab: the peacock of r-jupyter, and errors, notifications and the status bar working](man/figures/startup.png)
 
 and `jupyter_sitrep()` details each feature, and says how to install what
 is missing, here nothing:
@@ -72,8 +90,8 @@ options(jupyter.quiet = TRUE)
 
 ## Features of other packages
 
-Any package can declare the feature it provides, in its DESCRIPTION, and
-`jupyter_sitrep()` checks it when it is installed:
+Any package can declare the feature it provides, in its DESCRIPTION. When it
+is installed, `jupyter_sitrep()` checks it, and `setup()` can attach it:
 
 ```
 Config/jupyter/feature: Status bar

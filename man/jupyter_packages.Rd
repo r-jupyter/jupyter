@@ -21,6 +21,7 @@ r-jupyter, such as notifications.
 jupyter_packages()
 }
 \seealso{
+\code{\link[=setup]{setup()}} to attach them with additional packages, and
 \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} for the features that work in the current
 notebook.
 }
