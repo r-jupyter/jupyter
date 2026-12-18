@@ -13,31 +13,45 @@
 #   Config/jupyter/extension: jupyterlab-r-statusbar
 #
 # protocols lists the versions of the protocol that the package speaks,
-# separated by commas.
+# separated by commas. An extension is required unless the package says
+# otherwise, for a feature that works without it, and that its extension
+# only adds to:
+#
+#   Config/jupyter/extension-required: false
 
 feature_fields <- c(
   feature = "Config/jupyter/feature",
   capability = "Config/jupyter/capability",
   protocols = "Config/jupyter/protocols",
-  extension = "Config/jupyter/extension"
+  extension = "Config/jupyter/extension",
+  required = "Config/jupyter/extension-required"
 )
 
 # A data frame of features, with a row for each. protocols is a string, such
-# as "1, 2".
+# as "1, 2"; required, whether the feature needs its extension.
 new_features <- function(
   feature = character(),
   package = character(),
   capability = character(),
   protocols = character(),
-  extension = character()
+  extension = character(),
+  required = TRUE
 ) {
+  feature <- as.character(feature)
   data.frame(
-    feature = as.character(feature),
+    feature = feature,
     package = as.character(package),
     capability = as.character(capability),
     protocols = as.character(protocols),
-    extension = as.character(extension)
+    extension = as.character(extension),
+    required = rep_len(as.logical(required), length(feature))
   )
+}
+
+# Whether an extension is required, from Config/jupyter/extension-required:
+# unless it says false or no.
+parse_required <- function(required) {
+  is.na(required) | !tolower(trimws(required)) %in% c("false", "no")
 }
 
 # The versions of a protocol, from a string such as "1, 2": the integers it
@@ -98,6 +112,11 @@ declared_features <- function(descriptions) {
   capability <- get("capability")
   protocols <- get("protocols")
   extension <- get("extension")
+  required <- if (feature_fields[["required"]] %in% names(descriptions)) {
+    get("required")
+  } else {
+    rep(NA_character_, length(feature))
+  }
 
   valid <- !is.na(feature) &
     !is.na(capability) &
@@ -109,7 +128,8 @@ declared_features <- function(descriptions) {
     package = as.character(descriptions$Package)[valid],
     capability = trimws(capability[valid]),
     protocols = protocols[valid],
-    extension = trimws(extension[valid])
+    extension = trimws(extension[valid]),
+    required = parse_required(required[valid])
   )
 }
 
