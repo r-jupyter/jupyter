@@ -32,6 +32,7 @@
       -- Features --------------------------------------------------------------------
       v Errors: jupyter.errors 1.0.0 · protocol 1
       v Notifications: jupyter.notifications 1.0.0 · protocol 1
+      v Rich display: jupyter.display 1.0.0 · without its optional extension jupyterlab-r-display
       v Status bar: jupyter.statusbar 1.0.0 · protocol 1
       v Rich display: jupyter.display 1.0.0 · without its optional extension jupyterlab-r-display
 
@@ -41,6 +42,7 @@
       print(features())
     Output
       -- Core features ---------------------------------------------------------------
+      display        Rich display   jupyter.display 1.0.0        * jupyterlab-r-display, optional, not installed
       display        Rich display   jupyter.display 1.0.0        * jupyterlab-r-display, optional, not installed
       errors         Errors         jupyter.errors 1.0.0         v jupyterlab-r-errors
       notifications  Notifications  jupyter.notifications 1.0.0  v jupyterlab-r-notifications
