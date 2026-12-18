@@ -10,12 +10,9 @@
 
 # The core packages are imported so that installing jupyter installs them,
 # and attached by library(jupyter): jupyter doesn't call them. This tells
-# R CMD check that the imports are used. jupyter.display exports no
-# function, only methods: its namespace is imported.
-#' @import jupyter.display
-NULL
-
+# R CMD check that the imports are used.
 ignore_unused_imports <- function() {
+  jupyter.display::display_methods
   jupyter.errors::last_error
   jupyter.notifications::notify
   jupyter.statusbar::status_item
