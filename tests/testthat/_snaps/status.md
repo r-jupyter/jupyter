@@ -25,6 +25,7 @@
       -- Packages --------------------------------------------------------------------
       v jupyter               1.0.0
       v hera                  1.0.0
+      v jupyter.display       1.0.0
       v jupyter.errors        1.0.0
       v jupyter.notifications 1.0.0
       v jupyter.statusbar     1.0.0
@@ -40,10 +41,8 @@
       print(features())
     Output
       -- Core features ---------------------------------------------------------------
+      display        Rich display   jupyter.display 1.0.0        * jupyterlab-r-display, optional, not installed
       errors         Errors         jupyter.errors 1.0.0         v jupyterlab-r-errors
       notifications  Notifications  jupyter.notifications 1.0.0  v jupyterlab-r-notifications
       statusbar      Status bar     jupyter.statusbar 1.0.0      v jupyterlab-r-statusbar
-      -- Additional features ---------------------------------------------------------
-      display        Rich display   jupyter.display 1.0.0        * jupyterlab-r-display, optional, not installed
-      i Attach Rich display with jupyter::setup("display").
 

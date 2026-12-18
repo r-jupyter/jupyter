@@ -87,11 +87,8 @@ test_that("an optional extension that doesn't work leaves the feature working", 
   # Nothing to install: the extension needs an update, said as information.
   expect_null(install_commands(status)$python)
   hints <- features_hints(new_features_table(status))
-  expect_no_match(
-    vapply(hints, text_line, character(1)),
-    "install what is missing",
-    fixed = TRUE
-  )
+  hints <- vapply(hints, text_line, character(1))
+  expect_false(any(grepl("install what is missing", hints, fixed = TRUE)))
   table <- new_features_table(status)
   expect_snapshot({
     cli::cat_line(text_line(extension_lines(table)[[1]]))
