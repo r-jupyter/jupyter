@@ -12,6 +12,7 @@
 # and attached by library(jupyter): jupyter doesn't call them. This tells
 # R CMD check that the imports are used.
 ignore_unused_imports <- function() {
+  jupyter.display::display_methods
   jupyter.errors::last_error
   jupyter.notifications::notify
   jupyter.statusbar::status_item

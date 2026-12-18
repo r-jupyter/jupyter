@@ -7,11 +7,11 @@ Authors@R: c(
     person("tada.science", role = "cph")
   )
 Description: Install and attach the 'r-jupyter' packages, which extend
-    R in the 'xeus-r' 'Jupyter' kernel: errors, notifications, the status
-    bar and 'HTML' widgets. Each of them needs an extension of the
-    frontend, such as 'JupyterLab', which this package checks: it says
-    which features work in the current notebook, and how to install what
-    is missing.
+    R in the 'xeus-r' 'Jupyter' kernel: rich representations of values,
+    errors, notifications, the status bar and 'HTML' widgets. Most of them
+    need an extension of the frontend, such as 'JupyterLab', which this
+    package checks: it says which features work in the current notebook,
+    and how to install what is missing.
 License: MIT + file LICENSE
 URL: https://r-jupyter.github.io/jupyter/, https://github.com/r-jupyter/jupyter
 BugReports: https://github.com/r-jupyter/jupyter/issues
@@ -21,6 +21,7 @@ Depends:
 Imports:
     cli,
     hera (>= 1.0.0),
+    jupyter.display,
     jupyter.errors,
     jupyter.notifications,
     jupyter.statusbar,
@@ -33,6 +34,7 @@ Suggests:
     withr
 Remotes:
     r-jupyter/hera,
+    r-jupyter/jupyter.display,
     r-jupyter/jupyter.errors,
     r-jupyter/jupyter.notifications,
     r-jupyter/jupyter.statusbar

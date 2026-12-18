@@ -44,11 +44,12 @@
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
       v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.errors        1.0.0     
       -- Attaching additional packages -----------------------------------------------
       v jupyter.conflicted 1.0.0
       -- In this notebook ------------------------------------------------------------
-      Core:       v Errors    v Notifications    v Status bar
+      Core:       v Errors    v Notifications    v Rich display    v Status bar
       Additional: v Conflicts
 
 ---
@@ -56,7 +57,7 @@
     Code
       cat(html)
     Output
-      <div class="r-jupyter-report" style="font-family: var(--jp-ui-font-family, sans-serif); font-size: var(--jp-ui-font-size1, 13px); line-height: 1.6;"><div style="display: flex; gap: 0.9em; align-items: center;"><img src="data:image/svg+xml,peacock" alt="r-jupyter" width="83" height="83" style="width: 6.4em; height: 6.4em; flex: none;"><div><div><strong>r-jupyter</strong> <span style="color: var(--jp-ui-font-color2, #757575);">jupyter 1.0.0</span></div><div style="display: flex;"><div style="flex: none; width: 6.5em; font-weight: 600;">Core </div><div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> Errors&ensp;&ensp;<span style="color: var(--jp-success-color1, #388e3c);">✔</span> Notifications&ensp;&ensp;<span style="color: var(--jp-success-color1, #388e3c);">✔</span> Status bar</div></div></div><div style="display: flex;"><div style="flex: none; width: 6.5em; font-weight: 600;">Additional </div><div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> Conflicts<span style="color: var(--jp-ui-font-color2, #757575);"> · </span><span style="white-space: nowrap;"><code style="white-space: nowrap;">jupyter.conflicted</code>&nbsp;1.0.0</span></div></div></div></div></div></div>
+      <div class="r-jupyter-report" style="font-family: var(--jp-ui-font-family, sans-serif); font-size: var(--jp-ui-font-size1, 13px); line-height: 1.6;"><div style="display: flex; gap: 0.9em; align-items: center;"><img src="data:image/svg+xml,peacock" alt="r-jupyter" width="83" height="83" style="width: 6.4em; height: 6.4em; flex: none;"><div><div><strong>r-jupyter</strong> <span style="color: var(--jp-ui-font-color2, #757575);">jupyter 1.0.0</span></div><div style="display: flex;"><div style="flex: none; width: 6.5em; font-weight: 600;">Core </div><div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> Errors&ensp;&ensp;<span style="color: var(--jp-success-color1, #388e3c);">✔</span> Notifications&ensp;&ensp;<span style="color: var(--jp-success-color1, #388e3c);">✔</span> Rich display&ensp;&ensp;<span style="color: var(--jp-success-color1, #388e3c);">✔</span> Status bar</div></div></div><div style="display: flex;"><div style="flex: none; width: 6.5em; font-weight: 600;">Additional </div><div><div><span style="color: var(--jp-success-color1, #388e3c);">✔</span> Conflicts<span style="color: var(--jp-ui-font-color2, #757575);"> · </span><span style="white-space: nowrap;"><code style="white-space: nowrap;">jupyter.conflicted</code>&nbsp;1.0.0</span></div></div></div></div></div></div>
 
 # the report says which installed packages offer more
 
@@ -65,13 +66,15 @@
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
       v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.errors        1.0.0     
       i Also installed: Conflicts, with jupyter::setup("conflicted").
     Code
       print(two)
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
       v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.errors        1.0.0     
       i Also installed: Conflicts, Other, with jupyter::setup(c("conflicted", "other")).
 

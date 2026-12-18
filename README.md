@@ -16,6 +16,8 @@ attaches:
 
 - [hera](https://github.com/r-jupyter/hera), through which R packages talk
   to the kernel: `display()`, `clear_output()`, comms;
+- [jupyter.display](https://github.com/r-jupyter/jupyter.display): rich
+  representations of everyday values, such as data frames as tables;
 - [jupyter.errors](https://github.com/r-jupyter/jupyter.errors): the last
   error again, with `last_error()`, and errors that code catches, with
   `show_error()`;
@@ -32,6 +34,10 @@ Its core features, whose extensions
 | Errors as panels, with their causes and backtrace | the kernel, and jupyter.errors | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
 | Notifications | jupyter.notifications | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Items in the status bar | jupyter.statusbar | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
+
+Tables and HTML need no extension: JupyterLab renders them as they are.
+jupyter.display shows data frames as tables while it is attached, as
+`library(jupyter)` does.
 
 More join them once they implement their designs:
 

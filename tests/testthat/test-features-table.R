@@ -17,13 +17,13 @@ test_that("features() lists what packages offer, core first", {
   x <- features()
   expect_identical(
     x$name,
-    c("errors", "notifications", "statusbar", "conflicted")
+    c("display", "errors", "notifications", "statusbar", "conflicted")
   )
-  expect_identical(x$capability[[4]], "r-jupyter.conflicted")
-  expect_identical(x$core, c(TRUE, TRUE, TRUE, FALSE))
-  expect_identical(x$attached, c(TRUE, TRUE, TRUE, FALSE))
+  expect_identical(x$capability[[5]], "r-jupyter.conflicted")
+  expect_identical(x$core, c(TRUE, TRUE, TRUE, TRUE, FALSE))
+  expect_identical(x$attached, c(TRUE, TRUE, TRUE, TRUE, FALSE))
   expect_identical(
-    x$package[c(1, 4)],
+    x$package[c(2, 5)],
     c("jupyter.errors", "jupyter.conflicted")
   )
   expect_identical(unique(x$status), "no_kernel")
@@ -53,7 +53,10 @@ test_that("it checks the extensions", {
     "r-jupyter.conflicted" = list(protocols = 1L)
   )
   x <- all_features()
-  expect_identical(x$status, c("ok", "protocol", "no_extension", "ok"))
+  expect_identical(
+    x$status,
+    c("optional", "ok", "protocol", "no_extension", "ok")
+  )
   expect_snapshot(print(x))
   expect_snapshot(cat(features_html(x)))
 })

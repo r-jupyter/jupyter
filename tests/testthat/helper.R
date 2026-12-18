@@ -38,19 +38,28 @@ feature <- function(...) {
 # The core features, which the core packages declare in their DESCRIPTION.
 core_features <- function() {
   new_features(
-    feature = c("Errors", "Notifications", "Status bar"),
-    package = c("jupyter.errors", "jupyter.notifications", "jupyter.statusbar"),
+    feature = c("Errors", "Notifications", "Rich display", "Status bar"),
+    package = c(
+      "jupyter.errors",
+      "jupyter.notifications",
+      "jupyter.display",
+      "jupyter.statusbar"
+    ),
     capability = c(
       "r-jupyter.errors",
       "r-jupyter.notifications",
+      "r-jupyter.display",
       "r-jupyter.statusbar"
     ),
     protocols = "1",
     extension = c(
       "jupyterlab-r-errors",
       "jupyterlab-r-notifications",
+      "jupyterlab-r-display",
       "jupyterlab-r-statusbar"
-    )
+    ),
+    # The extension of Rich display is optional.
+    required = c(TRUE, TRUE, FALSE, TRUE)
   )
 }
 
