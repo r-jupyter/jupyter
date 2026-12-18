@@ -44,18 +44,31 @@
 #' * `extension`: the name of the extension's Python package, which
 #'   installs it.
 #'
+#' A feature that works without its extension, which only adds to it,
+#' declares the extension as optional:
+#'
+#' ```
+#' Config/jupyter/extension-required: false
+#' ```
+#'
+#' Without the extension, the feature is then reported as working, and the
+#' extension mentioned, not as missing.
+#'
 #' @returns A data frame with a row for each feature, of class
 #'   `jupyter_sitrep`, which prints the report:
 #'   * `feature`, `package`, `capability`, `extension`: as declared.
+#'   * `required`: whether the feature needs its extension.
 #'   * `protocols`: the versions of the protocol that R speaks, as `"1, 2"`.
 #'   * `version`: the version of the installed package, `NA` if it isn't
 #'     installed.
 #'   * `announced`: the versions that frontends announced, `NA` if none did.
 #'   * `connections`: how many connections announced a version that R
 #'     speaks.
-#'   * `status`: `"ok"`, or what is missing: `"no_package"`,
-#'     `"no_extension"`, `"protocol"` (no common version), `"no_kernel"`
-#'     (R is not in xeus-r) or `"unknown"` (no frontend announced anything).
+#'   * `status`: `"ok"`, `"optional"` (a feature that works without its
+#'     optional extension, which isn't there), or what is missing:
+#'     `"no_package"`, `"no_extension"`, `"protocol"` (no common version),
+#'     `"no_kernel"` (R is not in xeus-r) or `"unknown"` (no frontend
+#'     announced anything).
 #'
 #' @seealso [features()] for a table of what installed packages
 #'   offer.
@@ -245,6 +258,7 @@ install_commands <- function(status) {
       seq_len(nrow(status)),
       function(i) {
         status$status[[i]] == "protocol" &&
+          status$required[[i]] &&
           behind(status$protocols[[i]], status$announced[[i]]) == side
       },
       logical(1)

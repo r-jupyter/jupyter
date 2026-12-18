@@ -159,6 +159,13 @@ packages_text <- function(attached, title, right = "", columns = 2L) {
   c(header, paste0(packages[half], "     ", packages[-half]))
 }
 
+# Whether features work: their extension does, or they don't need it.
+is_working <- function(status) {
+  status$status %in%
+    c("ok", "optional") |
+    (status$status == "protocol" & !status$required)
+}
+
 # What works in this notebook. library(jupyter) checks the core packages'
 # features only: reading every installed DESCRIPTION is for setup() and
 # jupyter_sitrep().
@@ -175,7 +182,7 @@ notebook_lines <- function(x) {
     )))
   }
   status <- x$status
-  ok <- status$status == "ok"
+  ok <- is_working(status)
   list(
     working = status[ok, ],
     others = feature_lines(status[!ok, ], length(x$state$frontends)),

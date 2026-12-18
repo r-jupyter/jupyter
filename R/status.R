@@ -31,6 +31,8 @@ announced_protocols <- function(announced, capability) {
 #   - "no_kernel": R doesn't run in xeus-r, so there is no frontend.
 #   - "unknown": no frontend announced anything (yet).
 #   - "no_extension": frontends announced, but not this capability.
+#   - "optional": frontends announced, but not this capability, whose
+#     extension is optional: the feature works without it.
 #   - "protocol": frontends announced the capability, but not a version of
 #     its protocol that R speaks.
 feature_status <- function(features, state = notebook_state()) {
@@ -68,7 +70,7 @@ feature_status <- function(features, state = notebook_state()) {
     } else if (length(frontends) == 0L) {
       "unknown"
     } else if (length(announced) == 0L) {
-      "no_extension"
+      if (features$required[[i]]) "no_extension" else "optional"
     } else if (features$connections[[i]] == 0L) {
       "protocol"
     } else {
@@ -136,14 +138,20 @@ feature_line <- function(row, connections_total) {
       code(row$extension),
       " is missing."
     ),
+    optional = c(
+      list("ok", paste0(row$feature, ": ")),
+      source,
+      list(" \u00b7 without its optional extension ", code(row$extension))
+    ),
     protocol = {
       update <- if (behind(row$protocols, row$announced) == "extension") {
         row$extension
       } else {
         row$package
       }
+      # An optional extension that doesn't work leaves the feature working.
       list(
-        "error",
+        if (row$required) "error" else "info",
         paste0(row$feature, ": "),
         code(row$extension),
         paste0(" speaks protocol ", row$announced, ", and "),

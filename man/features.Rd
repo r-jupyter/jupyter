@@ -18,7 +18,10 @@ the extension announces it.
 \item \code{core}: whether \code{library(jupyter)} and \code{\link[=setup]{setup()}} always attach it.
 \item \code{attached}: whether its package is attached.
 \item \code{extension}: its frontend extension.
-\item \code{status}: \code{"ok"} when the extension works, or what is wrong, as in
+\item \code{required}: whether the feature needs its extension, or works without
+it, which only adds to it.
+\item \code{status}: \code{"ok"} when the extension works, \code{"optional"} when an
+optional extension isn't there, or what is wrong, as in
 \code{\link[=jupyter_sitrep]{jupyter_sitrep()}}.
 \item \code{protocols}, \code{announced}: the versions of the protocol that R speaks,
 and those that frontends announced.

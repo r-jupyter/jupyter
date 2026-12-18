@@ -24,7 +24,10 @@
 #'   * `core`: whether `library(jupyter)` and [setup()] always attach it.
 #'   * `attached`: whether its package is attached.
 #'   * `extension`: its frontend extension.
-#'   * `status`: `"ok"` when the extension works, or what is wrong, as in
+#'   * `required`: whether the feature needs its extension, or works without
+#'     it, which only adds to it.
+#'   * `status`: `"ok"` when the extension works, `"optional"` when an
+#'     optional extension isn't there, or what is wrong, as in
 #'     [jupyter_sitrep()].
 #'   * `protocols`, `announced`: the versions of the protocol that R speaks,
 #'     and those that frontends announced.
@@ -47,6 +50,7 @@ new_features_table <- function(status) {
     core = core,
     attached = is_attached(status$package),
     extension = status$extension,
+    required = status$required,
     status = status$status,
     protocols = status$protocols,
     announced = status$announced
@@ -131,10 +135,14 @@ extension_lines <- function(x) {
       row$status,
       ok = line("ok", extension),
       no_extension = line("error", extension, " is missing"),
-      protocol = if (behind(row$protocols, row$announced) == "extension") {
-        line("error", extension, " needs an update")
-      } else {
-        line("error", extension, " needs a newer ", code(row$package))
+      optional = line("neutral", extension, ", optional, not installed"),
+      protocol = {
+        kind <- if (row$required) "error" else "info"
+        if (behind(row$protocols, row$announced) == "extension") {
+          line(kind, extension, " needs an update")
+        } else {
+          line(kind, extension, " needs a newer ", code(row$package))
+        }
       },
       unknown = line("info", extension, ", not known yet"),
       line("neutral", extension, ", not checked")
@@ -145,7 +153,7 @@ extension_lines <- function(x) {
 features_hints <- function(x) {
   c(
     available_lines(x[!x$attached & !x$core, ], "Attach ", " with "),
-    if (any(x$status %in% c("no_extension", "protocol"))) {
+    if (any(x$status == "no_extension" | x$status == "protocol" & x$required)) {
       list(line(
         "info",
         "See ",
