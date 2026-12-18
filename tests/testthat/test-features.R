@@ -40,3 +40,26 @@ test_that("package_descriptions() reads installed packages", {
   expect_gt(nrow(installed), 0L)
   expect_true(all(feature_fields %in% names(installed)))
 })
+
+test_that("an extension is required unless the package says otherwise", {
+  expect_identical(
+    parse_required(c(NA, "true", "yes", "false", "FALSE", " no ", "x")),
+    c(TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE)
+  )
+
+  descriptions <- data.frame(
+    Package = c("a", "b"),
+    Version = "1.0.0",
+    "Config/jupyter/feature" = c("A", "B"),
+    "Config/jupyter/capability" = c("cap.a", "cap.b"),
+    "Config/jupyter/protocols" = "1",
+    "Config/jupyter/extension" = c("ext-a", "ext-b"),
+    "Config/jupyter/extension-required" = c(NA, "false"),
+    check.names = FALSE
+  )
+  expect_identical(declared_features(descriptions)$required, c(TRUE, FALSE))
+
+  # Descriptions read without the field.
+  descriptions[["Config/jupyter/extension-required"]] <- NULL
+  expect_identical(declared_features(descriptions)$required, c(TRUE, TRUE))
+})

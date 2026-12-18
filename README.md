@@ -118,6 +118,16 @@ Config/jupyter/extension: jupyterlab-r-statusbar
 The capability is the name the extension announces through
 jupyterlab-frontend-capabilities, with the versions of its protocol.
 
+A feature that works without its extension, which only adds to it, declares
+the extension as optional:
+
+```
+Config/jupyter/extension-required: false
+```
+
+Without the extension, `jupyter_sitrep()` and `library(jupyter)` then report
+the feature as working, and mention the extension, not as missing.
+
 ## Installation
 
 ```r

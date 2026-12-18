@@ -11,15 +11,18 @@ A data frame with a row for each feature, of class
 \code{jupyter_sitrep}, which prints the report:
 \itemize{
 \item \code{feature}, \code{package}, \code{capability}, \code{extension}: as declared.
+\item \code{required}: whether the feature needs its extension.
 \item \code{protocols}: the versions of the protocol that R speaks, as \code{"1, 2"}.
 \item \code{version}: the version of the installed package, \code{NA} if it isn't
 installed.
 \item \code{announced}: the versions that frontends announced, \code{NA} if none did.
 \item \code{connections}: how many connections announced a version that R
 speaks.
-\item \code{status}: \code{"ok"}, or what is missing: \code{"no_package"},
-\code{"no_extension"}, \code{"protocol"} (no common version), \code{"no_kernel"}
-(R is not in xeus-r) or \code{"unknown"} (no frontend announced anything).
+\item \code{status}: \code{"ok"}, \code{"optional"} (a feature that works without its
+optional extension, which isn't there), or what is missing:
+\code{"no_package"}, \code{"no_extension"}, \code{"protocol"} (no common version),
+\code{"no_kernel"} (R is not in xeus-r) or \code{"unknown"} (no frontend
+announced anything).
 }
 }
 \description{
@@ -67,6 +70,15 @@ separated by commas.
 \item \code{extension}: the name of the extension's Python package, which
 installs it.
 }
+
+A feature that works without its extension, which only adds to it,
+declares the extension as optional:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{Config/jupyter/extension-required: false
+}\if{html}{\out{</div>}}
+
+Without the extension, the feature is then reported as working, and the
+extension mentioned, not as missing.
 }
 
 \examples{
