@@ -5,7 +5,8 @@
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
       v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.errors        1.0.0     
 
 ---
 
@@ -13,8 +14,8 @@
       print(new_startup(core[-1]))
     Output
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
+      v jupyter.display       1.0.0     v jupyter.notifications 1.0.0
       v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
-      v jupyter.notifications 1.0.0     
 
 # the startup message says what works in a notebook
 
@@ -56,5 +57,6 @@
     Message
       -- Attaching core r-jupyter packages -------------------------- jupyter 1.0.0 --
       v hera                  1.0.0     v jupyter.notifications 1.0.0
-      v jupyter.errors        1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
+      v jupyter.errors        1.0.0     
 

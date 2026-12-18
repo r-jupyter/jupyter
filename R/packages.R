@@ -3,6 +3,7 @@
 # (r-jupyter/roadmap#14).
 core <- c(
   "hera",
+  "jupyter.display",
   "jupyter.errors",
   "jupyter.notifications",
   "jupyter.statusbar"
