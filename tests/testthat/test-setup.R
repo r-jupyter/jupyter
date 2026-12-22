@@ -184,6 +184,33 @@ test_that("setup() turns features on, with their settings", {
   expect_identical(log, "attach")
 })
 
+test_that("setup() splices features and their settings", {
+  local_mocked_bindings(
+    package_features = function(installed = FALSE) {
+      rbind(core_features(), conflicts_feature(), progress_feature("use"))
+    },
+    attach_packages = function(packages) attached <<- packages,
+    setup_function = function(package, fun) function(...) settings <<- list(...)
+  )
+  attached <- settings <- NULL
+  features <- list("conflicted", progress = c("x", "y"))
+  setup(!!!features, quiet = TRUE)
+  expect_true(all(c("jupyter.conflicted", "base") %in% attached))
+  expect_identical(settings, list(c("x", "y")))
+
+  # Next to others, with a computed name, and a trailing comma.
+  attached <- settings <- NULL
+  name <- "progress"
+  setup(!!!list("conflicted"), !!name := "z", quiet = TRUE, )
+  expect_true("jupyter.conflicted" %in% attached)
+  expect_identical(settings, list("z"))
+
+  attached <- settings <- NULL
+  setup(!!!list(), quiet = TRUE)
+  expect_false("base" %in% attached)
+  expect_null(settings)
+})
+
 test_that("setup() refuses a setting that a feature doesn't take", {
   local_mocked_bindings(
     package_features = function(installed = FALSE) {
