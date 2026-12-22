@@ -9,7 +9,7 @@ is_code <- function(x) inherits(x, "jupyter_code")
 # A line: its kind, one of "ok", "error", "info" or "neutral", and its
 # parts.
 line <- function(kind, ...) {
-  list(kind = kind, parts = list(...))
+  list(kind = kind, parts = rlang::list2(...))
 }
 
 text_parts <- function(parts) {
