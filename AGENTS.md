@@ -22,6 +22,8 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 - `R/conflicts.R`: `jupyter_conflicts()`.
 - `R/zzz.R`: the startup message, of `library(jupyter)` and `setup()`, the
   same two ways.
+- `R/settings.R`: the settings of JupyterLab's extensions, from R, and options
+  that follow them (`settings_bind()`).
 - `R/report.R`: messages written once, as lines of parts, and shown as text
   or HTML.
 - `inst/peacock.svg`: the peacock of the startup message, r-jupyter's
@@ -66,6 +68,14 @@ checks it.
 - `setup("foo")` turns foo on, and `setup(foo = setting)` turns it on with a
   setting. What that means is the package's: the function it names in
   `Config/jupyter/setup`. jupyter passes the setting on without looking at it.
+- Settings belong to the extensions, which declare them in their schema, and to
+  the user, who changes them in JupyterLab's Settings Editor: jupyter names no
+  plugin and no option, and has no UI for them. The protocol is in the
+  [PROTOCOL.md](https://github.com/r-jupyter/jupyterlab-frontend-capabilities/blob/main/PROTOCOL.md)
+  of jupyterlab-frontend-capabilities.
+- Settings go to options, never the other way: only `settings_set()` and
+  `settings_reset()` change what the user saved. An option that the session set
+  is left alone.
 - Without a kernel, or before any frontend announced, nothing is reported
   missing: the kernel doesn't know.
 - In a notebook, reports show as HTML, through hera's `mime_bundle()`

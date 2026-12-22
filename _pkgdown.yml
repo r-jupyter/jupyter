@@ -15,6 +15,13 @@ reference:
     desc: Which features work, from the R packages to the JupyterLab extensions.
     contents:
       - jupyter_sitrep
+  - title: JupyterLab settings
+    desc: >-
+      The settings of JupyterLab's extensions, chosen in its Settings Editor,
+      as R options.
+    contents:
+      - settings_bind
+      - settings_get
   - title: The r-jupyter packages
     contents:
       - jupyter_packages

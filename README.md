@@ -121,6 +121,45 @@ options(jupyter.quiet = TRUE)
 
 `suppressPackageStartupMessages(library(jupyter))` silences it once.
 
+## Settings
+
+Extensions have settings, in JupyterLab's Settings Editor, which are kept
+between sessions. A package can let one drive an R option, here where
+[jupyter.progress](https://github.com/r-jupyter/jupyter.progress) shows
+progress:
+
+```r
+jupyter::settings_bind(
+  "@r-jupyter/jupyterlab-progress:plugin",
+  "display",
+  option = "jupyter.progress.display"
+)
+```
+
+The option has the setting's value from the first cell, and changes with it in
+the notebooks that are running. A notebook can choose otherwise, for itself:
+`options()` never changes the settings, and what it sets comes first.
+
+```r
+options(jupyter.progress.display = "statusbar")
+```
+
+To change the setting itself, for every notebook, use the Settings Editor, or
+say so from R:
+
+```r
+settings_set("@r-jupyter/jupyterlab-progress:plugin", "display", "statusbar")
+settings_reset("@r-jupyter/jupyterlab-progress:plugin", "display")
+```
+
+`settings_get()` reads a setting, and `settings_observe()` calls a function when
+one changes. This works for the extensions that share their settings, with one
+line in the schema that declares them:
+
+```json
+"r-jupyter.settings": true
+```
+
 ## Features of other packages
 
 Any package can declare the feature it provides, in its DESCRIPTION. When it

@@ -80,3 +80,33 @@ conflicts_feature <- function() {
     extension = "jupyterlab-r-conflicted"
   )
 }
+
+# A kernel, and the settings that jupyter follows in it.
+local_settings_kernel <- function(..., .env = parent.frame()) {
+  kernel <- hera::local_mock_kernel(..., .local_envir = .env)
+  settings_start()
+  withr::defer(settings_stop(), envir = .env)
+  kernel
+}
+
+progress_plugin <- "@r-jupyter/jupyterlab-progress:plugin"
+
+# The settings that a connection shares: its other plugins, and those of
+# progress.
+share <- function(
+  kernel,
+  display = "cell",
+  ...,
+  others = list(),
+  connection = NULL
+) {
+  settings <- c(
+    stats::setNames(list(list(display = display, ...)), progress_plugin),
+    others
+  )
+  announce(
+    kernel,
+    "r-jupyter.settings" = list(protocols = 1L, settings = settings),
+    connection = connection
+  )
+}
