@@ -32,6 +32,8 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
   notebook 960 pixels wide and neither cell active. Take them again in
   [r-jupyter/preview](https://github.com/r-jupyter/preview)'s environment
   when what they show changes.
+- `dev/logo/`: the script that draws `man/figures/logo.svg`, and the logos of
+  the other r-jupyter packages.
 
 ## Build and check
 
