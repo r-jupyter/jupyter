@@ -63,3 +63,17 @@ test_that("an extension is required unless the package says otherwise", {
   descriptions[["Config/jupyter/extension-required"]] <- NULL
   expect_identical(declared_features(descriptions)$required, c(TRUE, TRUE))
 })
+
+test_that("declared_features() reads the function that turns a feature on", {
+  descriptions <- data.frame(
+    Package = c("a", "b"),
+    Version = "1.0.0",
+    "Config/jupyter/feature" = c("A", "B"),
+    "Config/jupyter/capability" = c("cap.a", "cap.b"),
+    "Config/jupyter/protocols" = "1",
+    "Config/jupyter/extension" = c("ext-a", "ext-b"),
+    "Config/jupyter/setup" = c("use_a", NA),
+    check.names = FALSE
+  )
+  expect_identical(declared_features(descriptions)$setup, c("use_a", NA))
+})

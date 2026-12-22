@@ -59,13 +59,24 @@ core packages, as `library(jupyter)` does, and those you ask for:
 jupyter::setup("conflicted")
 ```
 
-attaches [jupyter.conflicted](https://github.com/r-jupyter/jupyter.conflicted)
+turns conflicts on: it attaches
+[jupyter.conflicted](https://github.com/r-jupyter/jupyter.conflicted)
 too, and says which features are core and which are additional:
 
 ![jupyter::setup("conflicted") in JupyterLab: errors, notifications and the status bar as core features, and conflicts as an additional one](man/figures/setup.png)
 
+A feature can take a setting, by name:
+
+```r
+jupyter::setup("conflicted", progress = "notifications")
+```
+
+shows the progress of R code as a notification, with
+[jupyter.progress](https://github.com/r-jupyter/jupyter.progress), rather than
+on the cell, as `jupyter::setup("progress")` does.
+
 `jupyter::setup()` attaches the core packages only, and lists what other
-installed packages offer. `jupyter::setup(all = TRUE)` attaches them all.
+installed packages offer. `jupyter::setup(all = TRUE)` turns them all on.
 `jupyter::setup(quiet = TRUE)` attaches packages without the report.
 
 `jupyter::features()` lists what `setup()` can attach: the features that
@@ -127,6 +138,17 @@ Config/jupyter/extension-required: false
 
 Without the extension, `jupyter_sitrep()` and `library(jupyter)` then report
 the feature as working, and mention the extension, not as missing.
+
+A feature that needs more than attaching its package names the exported
+function that turns it on:
+
+```
+Config/jupyter/setup: use_progress
+```
+
+`setup("progress")` calls it without arguments, and
+`setup(progress = "notifications")` with the setting as its first argument.
+`library()` never calls it.
 
 ## Installation
 

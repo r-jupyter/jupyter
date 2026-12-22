@@ -10,7 +10,7 @@ Design: [r-jupyter/roadmap#15](https://github.com/r-jupyter/roadmap/issues/15).
 
 - `R/packages.R`: the core packages, `jupyter_packages()`, attaching them.
 - `R/setup.R`: `setup()`, which attaches the core packages and additional
-  ones, and reports both.
+  ones, turns their features on, and reports both.
 - `R/features.R`: features, declared by packages in their DESCRIPTION
   (`Config/jupyter/*`).
 - `R/status.R`: whether each feature works, from what the frontends
@@ -63,6 +63,9 @@ checks it.
   declare, not by how their name is made. `setup()` attaches only those asked for, so
   that a notebook doesn't depend on what else is installed, and never
   installs any.
+- `setup("foo")` turns foo on, and `setup(foo = setting)` turns it on with a
+  setting. What that means is the package's: the function it names in
+  `Config/jupyter/setup`. jupyter passes the setting on without looking at it.
 - Without a kernel, or before any frontend announced, nothing is reported
   missing: the kernel doesn't know.
 - In a notebook, reports show as HTML, through hera's `mime_bundle()`

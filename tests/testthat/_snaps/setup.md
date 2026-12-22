@@ -20,12 +20,14 @@
       setup(1)
     Condition
       Error in `setup()`:
-      ! `packages` must be a character vector, without missing values.
+      ! Unnamed arguments must be names of features, as strings.
+      i Give a feature a setting by name: `setup(feature = setting)`.
     Code
       setup(NA_character_)
     Condition
       Error in `setup()`:
-      ! `packages` must be a character vector, without missing values.
+      ! Unnamed arguments must be names of features, as strings.
+      i Give a feature a setting by name: `setup(feature = setting)`.
     Code
       setup(all = NA)
     Condition
@@ -77,4 +79,32 @@
       v jupyter.display       1.0.0     v jupyter.statusbar     1.0.0
       v jupyter.errors        1.0.0     
       i Also installed: Conflicts, Other, with jupyter::setup(c("conflicted", "other")).
+
+# setup() refuses a setting that a feature doesn't take
+
+    Code
+      setup(conflicted = "x")
+    Condition
+      Error in `setup()`:
+      ! "conflicted" doesn't take a setting.
+      i Use `setup("conflicted")`.
+    Code
+      setup(statusbar = "x")
+    Condition
+      Error in `setup()`:
+      ! "statusbar" doesn't take a setting.
+      i Use `setup("statusbar")`.
+    Code
+      setup(nope = "x")
+    Condition
+      Error in `setup()`:
+      ! Can't find a package with a Jupyter feature for "nope".
+      i Available: "conflicted". See `jupyter::features()`.
+      i Install r-jupyter packages with `pak::pak("r-jupyter/jupyter.nope")`.
+      i Attach packages without a Jupyter feature with `library()`.
+    Code
+      setup(conflicted = 1, jupyter.conflicted = 2)
+    Condition
+      Error in `setup()`:
+      ! "jupyter.conflicted" has several settings.
 

@@ -4,21 +4,17 @@
 \alias{setup}
 \title{Set up a notebook for Jupyter}
 \usage{
-setup(
-  packages = character(),
-  all = FALSE,
-  quiet = getOption("jupyter.quiet", FALSE)
-)
+setup(..., all = FALSE, quiet = getOption("jupyter.quiet", FALSE))
 }
 \arguments{
-\item{packages}{A character vector of additional packages to attach, by
-the capability they declare: \code{"conflicted"} is the package that declares
-\code{r-jupyter.conflicted}, jupyter.conflicted. The \code{r-jupyter.} prefix is
-optional. The names of packages work too.}
+\item{...}{Additional features to turn on: their names, as strings or
+character vectors, or arguments with their names, and the setting of each.
+A name is the capability that a package declares: \code{"conflicted"} is
+\code{r-jupyter.conflicted}, which jupyter.conflicted declares. The
+\code{r-jupyter.} prefix is optional. The names of packages work too.}
 
-\item{all}{Whether to attach every installed package that declares a
-feature. The same notebook may then attach other packages on another
-computer.}
+\item{all}{Whether to turn on every feature of the installed packages. The
+same notebook may then attach other packages on another computer.}
 
 \item{quiet}{Whether to attach the packages without the report. By
 default, the report shows, unless the \code{jupyter.quiet} option is \code{TRUE}.}
@@ -29,7 +25,7 @@ invisibly.
 }
 \description{
 \code{setup()} attaches the core r-jupyter packages, as \code{library(jupyter)}
-does, and the additional packages you ask for. It then says what works in
+does, and turns on the additional features you ask for. It then says what works in
 the notebook, the core features apart from the additional ones, and which
 installed packages offer more.
 
@@ -37,14 +33,27 @@ Use it in the first cell of a notebook, without attaching jupyter before:
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{jupyter::setup("conflicted")
 }\if{html}{\out{</div>}}
+
+A feature can take a setting, by name. Its package documents it:
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{jupyter::setup("conflicted", progress = "notifications")
+}\if{html}{\out{</div>}}
 }
 \details{
+Turning a feature on attaches its package, and for a package that says how,
+with the \code{Config/jupyter/setup} field of its DESCRIPTION, calls its
+function: \code{setup("progress")} calls \code{jupyter.progress::use_progress()}, and
+\code{setup(progress = "notifications")} calls
+\code{jupyter.progress::use_progress("notifications")}. \code{library()} only attaches
+packages.
+
 An additional package is any installed package that declares the feature
 it provides in its DESCRIPTION, as \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} describes. Those
 already attached, with \code{library()}, are reported too.
 
 \code{setup()} never installs packages. It stops before it attaches anything
-when it doesn't find a package.
+when it doesn't find a package, or for a setting that a feature doesn't
+take.
 
 Tools that look for the packages a notebook uses, such as renv, may not
 see those given to \code{setup()}. Attach them with \code{library()} if you rely on
@@ -54,11 +63,12 @@ such a tool.
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 jupyter::setup()
 jupyter::setup("conflicted")
+jupyter::setup(progress = "notifications")
 jupyter::setup(quiet = TRUE)
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=features]{features()}} for what \code{packages} can be, and
+\code{\link[=features]{features()}} for the features there are, and
 \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} for the details of each feature, and how to
 install what is missing.
 }
