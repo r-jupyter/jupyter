@@ -1,3 +1,11 @@
+.onLoad <- function(libname, pkgname) {
+  settings_start()
+}
+
+.onUnload <- function(libpath) {
+  settings_stop()
+}
+
 .onAttach <- function(libname, pkgname) {
   if (isTRUE(the$in_setup)) {
     return()
