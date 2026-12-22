@@ -134,19 +134,28 @@ def run():
 
 FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, run]
 
-def name_path(text):
+def outline(text, size, x, y, fill, gap):
+    """A text as outlines: its width, and its path."""
     from fontTools.ttLib import TTFont
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.pens.transformPen import TransformPen
     font = TTFont(os.path.join(os.environ["CONDA_PREFIX"], "fonts", "Ubuntu-M.ttf"))
     gs, cmap, upm = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm
-    raw = sum(gs[cmap[ord(c)]].width for c in text) / upm
-    size = min(66, (318 - 2 * (len(text) - 1)) / raw)
-    s, x, pen = size / upm, 260 - (raw * size + 2 * (len(text) - 1)) / 2, SVGPathPen(gs, ntos=lambda v: f"{v:.1f}")
+    s, start, pen = size / upm, x, SVGPathPen(gs, ntos=lambda v: f"{v:.1f}")
     for c in text:
-        gs[cmap[ord(c)]].draw(TransformPen(pen, (s, 0, 0, -s, x, 474)))
-        x += gs[cmap[ord(c)]].width * s + 2
-    return f'<path d="{pen.getCommands()}" fill="#ffffff"/>'
+        gs[cmap[ord(c)]].draw(TransformPen(pen, (s, 0, 0, -s, x, y)))
+        x += gs[cmap[ord(c)]].width * s + gap
+    return x - gap - start, f'<path d="{pen.getCommands()}" fill="{fill}"/>'
+
+def name_path(text):
+    """The name of the package: a feature's has a small "jupyter." in front."""
+    prefix = "" if text == "jupyter" else "jupyter."
+    def draw(size, x=0):
+        before, small = outline(prefix, size / 2, x, 474, "#5fae93", 1) if prefix else (-3, "")
+        width, name = outline(text, size, x + before + 3, 474, "#ffffff", 2)
+        return before + 3 + width, small + name
+    size = next(z for z in range(66, 0, -1) if draw(z)[0] <= 335)
+    return draw(size, 260 - draw(size)[0] / 2)[1]
 
 def sticker(f):
     n = f.__name__
