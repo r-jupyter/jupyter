@@ -132,3 +132,69 @@ test_that("setup() attaches and reports once, in a new session", {
   expect_true(all(paste0("package:", jupyter_packages()) %in% attached))
   expect_length(grep("Attaching core", readLines(stderr)), 1L)
 })
+
+# A feature with a function that turns it on.
+progress_feature <- function(setup) {
+  feature(
+    feature = "Cell progress",
+    package = "base",
+    capability = "r-jupyter.progress",
+    setup = setup
+  )
+}
+
+test_that("asked_features() takes names, and settings by name", {
+  asked <- asked_features(list("a", c("b", "c"), d = 1, e = NULL))
+  expect_identical(asked$names, c("a", "b", "c", "d", "e"))
+  expect_identical(asked$settings, list(d = 1, e = NULL))
+  expect_identical(asked_features(list())$names, character())
+})
+
+test_that("setup() turns features on, with their settings", {
+  local_mocked_bindings(
+    package_features = function(installed = FALSE) {
+      rbind(core_features(), conflicts_feature(), progress_feature("use"))
+    },
+    attach_packages = function(packages) log <<- c(log, "attach"),
+    setup_function = function(package, fun) {
+      function(...) log <<- c(log, paste0(package, "::", fun), ...)
+    },
+    inform_startup = function(startup) log <<- c(log, "report")
+  )
+  log <- NULL
+  setup("progress", quiet = FALSE)
+  expect_identical(log, c("attach", "base::use", "report"))
+
+  log <- NULL
+  setup("conflicted", progress = c("x", "y"), quiet = FALSE)
+  expect_identical(log, c("attach", "base::use", "x", "y", "report"))
+
+  # Once, with its setting, when it is named twice.
+  log <- NULL
+  setup("progress", progress = "x", quiet = TRUE)
+  expect_identical(log, c("attach", "base::use", "x"))
+
+  log <- NULL
+  setup(all = TRUE, quiet = TRUE)
+  expect_identical(log, c("attach", "base::use"))
+
+  # Only what is asked for.
+  log <- NULL
+  setup("conflicted", quiet = TRUE)
+  expect_identical(log, "attach")
+})
+
+test_that("setup() refuses a setting that a feature doesn't take", {
+  local_mocked_bindings(
+    package_features = function(installed = FALSE) {
+      rbind(core_features(), conflicts_feature())
+    },
+    attach_packages = function(packages) stop("attached")
+  )
+  expect_snapshot(error = TRUE, {
+    setup(conflicted = "x")
+    setup(statusbar = "x")
+    setup(nope = "x")
+    setup(conflicted = 1, jupyter.conflicted = 2)
+  })
+})

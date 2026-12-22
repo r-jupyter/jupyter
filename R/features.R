@@ -18,24 +18,33 @@
 # only adds to:
 #
 #   Config/jupyter/extension-required: false
+#
+# A feature that is more than attaching its package names the exported
+# function that turns it on, for setup("progress"), or with a setting, its
+# first argument, for setup(progress = "notifications"):
+#
+#   Config/jupyter/setup: use_progress
 
 feature_fields <- c(
   feature = "Config/jupyter/feature",
   capability = "Config/jupyter/capability",
   protocols = "Config/jupyter/protocols",
   extension = "Config/jupyter/extension",
-  required = "Config/jupyter/extension-required"
+  required = "Config/jupyter/extension-required",
+  setup = "Config/jupyter/setup"
 )
 
 # A data frame of features, with a row for each. protocols is a string, such
-# as "1, 2"; required, whether the feature needs its extension.
+# as "1, 2"; required, whether the feature needs its extension; setup, the
+# function that turns it on, or NA.
 new_features <- function(
   feature = character(),
   package = character(),
   capability = character(),
   protocols = character(),
   extension = character(),
-  required = TRUE
+  required = TRUE,
+  setup = NA_character_
 ) {
   feature <- as.character(feature)
   data.frame(
@@ -44,7 +53,8 @@ new_features <- function(
     capability = as.character(capability),
     protocols = as.character(protocols),
     extension = as.character(extension),
-    required = rep_len(as.logical(required), length(feature))
+    required = rep_len(as.logical(required), length(feature)),
+    setup = rep_len(as.character(setup), length(feature))
   )
 }
 
@@ -112,11 +122,16 @@ declared_features <- function(descriptions) {
   capability <- get("capability")
   protocols <- get("protocols")
   extension <- get("extension")
-  required <- if (feature_fields[["required"]] %in% names(descriptions)) {
-    get("required")
-  } else {
-    rep(NA_character_, length(feature))
+  # Descriptions may have been read without the optional fields.
+  optional <- function(field) {
+    if (feature_fields[[field]] %in% names(descriptions)) {
+      get(field)
+    } else {
+      rep(NA_character_, length(feature))
+    }
   }
+  required <- optional("required")
+  setup <- optional("setup")
 
   valid <- !is.na(feature) &
     !is.na(capability) &
@@ -129,7 +144,8 @@ declared_features <- function(descriptions) {
     capability = trimws(capability[valid]),
     protocols = protocols[valid],
     extension = trimws(extension[valid]),
-    required = parse_required(required[valid])
+    required = parse_required(required[valid]),
+    setup = trimws(setup[valid])
   )
 }
 
