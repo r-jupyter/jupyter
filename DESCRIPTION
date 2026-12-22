@@ -17,7 +17,7 @@ URL: https://r-jupyter.github.io/jupyter/, https://github.com/r-jupyter/jupyter
 BugReports: https://github.com/r-jupyter/jupyter/issues
 Encoding: UTF-8
 Depends:
-    R (>= 4.5.0)
+    R (>= 4.6.0)
 Imports:
     cli,
     hera (>= 1.0.0),

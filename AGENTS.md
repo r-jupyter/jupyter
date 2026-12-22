@@ -77,7 +77,7 @@ checks it.
   first, so that `suppressPackageStartupMessages()` and other handlers
   can muffle it. It is shown only if nothing did.
 - R code is ASCII: write symbols as `\u` escapes.
-- `R (>= 4.5.0)` in DESCRIPTION and the oldest R in
+- `R (>= 4.6.0)` in DESCRIPTION and the oldest R in
   `.github/workflows/R-CMD-check.yaml` change together.
 
 ## The website
