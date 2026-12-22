@@ -75,6 +75,13 @@ shows the progress of R code as a notification, with
 [jupyter.progress](https://github.com/r-jupyter/jupyter.progress), rather than
 on the cell, as `jupyter::setup("progress")` does.
 
+Features and their settings can also come from a list, with `!!!`:
+
+```r
+features <- list("conflicted", progress = "notifications")
+jupyter::setup(!!!features)
+```
+
 `jupyter::setup()` attaches the core packages only, and lists what other
 installed packages offer. `jupyter::setup(all = TRUE)` turns them all on.
 `jupyter::setup(quiet = TRUE)` attaches packages without the report.

@@ -7,11 +7,12 @@
 setup(..., all = FALSE, quiet = getOption("jupyter.quiet", FALSE))
 }
 \arguments{
-\item{...}{Additional features to turn on: their names, as strings or
+\item{...}{<\code{\link[rlang:dyn-dots]{dynamic-dots}}> Additional features to turn on: their names, as strings or
 character vectors, or arguments with their names, and the setting of each.
 A name is the capability that a package declares: \code{"conflicted"} is
 \code{r-jupyter.conflicted}, which jupyter.conflicted declares. The
-\code{r-jupyter.} prefix is optional. The names of packages work too.}
+\code{r-jupyter.} prefix is optional. The names of packages work too. \verb{!!!}
+splices a list of features, with their settings.}
 
 \item{all}{Whether to turn on every feature of the installed packages. The
 same notebook may then attach other packages on another computer.}
@@ -64,6 +65,11 @@ such a tool.
 jupyter::setup()
 jupyter::setup("conflicted")
 jupyter::setup(progress = "notifications")
+
+# Features and settings kept in a list
+features <- list("conflicted", progress = "notifications")
+jupyter::setup(!!!features)
+
 jupyter::setup(quiet = TRUE)
 \dontshow{\}) # examplesIf}
 }

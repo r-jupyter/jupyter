@@ -38,11 +38,12 @@
 #' see those given to `setup()`. Attach them with `library()` if you rely on
 #' such a tool.
 #'
-#' @param ... Additional features to turn on: their names, as strings or
+#' @param ... <[`dynamic-dots`][rlang::dyn-dots]> Additional features to turn on: their names, as strings or
 #'   character vectors, or arguments with their names, and the setting of each.
 #'   A name is the capability that a package declares: `"conflicted"` is
 #'   `r-jupyter.conflicted`, which jupyter.conflicted declares. The
-#'   `r-jupyter.` prefix is optional. The names of packages work too.
+#'   `r-jupyter.` prefix is optional. The names of packages work too. `!!!`
+#'   splices a list of features, with their settings.
 #' @param all Whether to turn on every feature of the installed packages. The
 #'   same notebook may then attach other packages on another computer.
 #' @param quiet Whether to attach the packages without the report. By
@@ -58,6 +59,11 @@
 #' jupyter::setup()
 #' jupyter::setup("conflicted")
 #' jupyter::setup(progress = "notifications")
+#'
+#' # Features and settings kept in a list
+#' features <- list("conflicted", progress = "notifications")
+#' jupyter::setup(!!!features)
+#'
 #' jupyter::setup(quiet = TRUE)
 #' @export
 setup <- function(
@@ -65,7 +71,7 @@ setup <- function(
   all = FALSE,
   quiet = getOption("jupyter.quiet", FALSE)
 ) {
-  asked <- asked_features(list(...))
+  asked <- asked_features(rlang::list2(...))
   if (!rlang::is_bool(all)) {
     cli::cli_abort("{.arg all} must be `TRUE` or `FALSE`.")
   }
