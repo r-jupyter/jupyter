@@ -121,10 +121,16 @@ def conflicted():
     return (feather(140, 404, 36, 320, 2.7, 52) +
             feather(380, 404, -36, 320, 2.7, 52, rim="#a83a12", leaf=ORANGE, ring="#ffd9a8"))
 
+def play(x, y, r, corner, fill):
+    """A play button: a triangle that points right, with round corners."""
+    r -= corner
+    pts = " ".join("%.1f,%.1f" % (x + r * math.cos(math.radians(d)), y + r * math.sin(math.radians(d))) for d in (0, 120, 240))
+    return f'<polygon points="{pts}" fill="{fill}" stroke="{fill}" stroke-width="{2 * corner}" stroke-linejoin="round"/>'
+
 def run():
-    """An eye to click: its pupil is a play button."""
-    out = [f'<circle cx="260" cy="240" r="{r}" fill="none" stroke="{MINT}" stroke-width="7" opacity="{o}"/>' for r, o in ((146, .55), (172, .25))]
-    return "".join(out) + eye(260, 232, 0, 4.7, inner='<path d="M-4.2,-0.4 L5.8,5.5 L-4.2,11.4 Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>', pupil="#0b1630")
+    """An eye to click: it has the shape of a play button."""
+    rings = ((152, 44, GOLD2), (132, 38, TEAL), (96, 28, GOLD), (84, 25, BLUE), (48, 14, NAVY))
+    return "".join(play(240, 238, r, c, fill) for r, c, fill in rings)
 
 FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, run]
 
