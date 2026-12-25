@@ -22,7 +22,7 @@ for one call. \code{\link[=jupyter_sitrep]{jupyter_sitrep()}} still reports ever
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://r-jupyter.github.io/jupyter/}
+  \item \url{https://paon.science/jupyter/}
   \item \url{https://github.com/r-jupyter/jupyter}
   \item Report bugs at \url{https://github.com/r-jupyter/jupyter/issues}
 }

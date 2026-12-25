@@ -94,7 +94,7 @@ checks it.
 
 ## The website
 
-https://r-jupyter.github.io/jupyter/, built by pkgdown with the r-jupyter
+https://paon.science/jupyter/, built by pkgdown with the r-jupyter
 template, [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown),
 and published by the pkgdown workflow from main. `_pkgdown.yml` holds only
 what is this package's own: its URL, reference sections and articles.

@@ -13,7 +13,7 @@ Description: Install and attach the 'r-jupyter' packages, which extend
     package checks: it says which features work in the current notebook,
     and how to install what is missing.
 License: MIT + file LICENSE
-URL: https://r-jupyter.github.io/jupyter/, https://github.com/r-jupyter/jupyter
+URL: https://paon.science/jupyter/, https://github.com/r-jupyter/jupyter
 BugReports: https://github.com/r-jupyter/jupyter/issues
 Encoding: UTF-8
 Depends:
