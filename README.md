@@ -31,7 +31,7 @@ Its core features, whose extensions
 
 | Feature | Where R has it | JupyterLab extension |
 | --- | --- | --- |
-| Errors as panels, with their causes and backtrace | the kernel, and jupyter.errors | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
+| [Errors as panels](https://paon.science/jupyter.errors/articles/errors.html), with their causes and backtrace | the kernel, and jupyter.errors | [jupyterlab-r-errors](https://github.com/r-jupyter/jupyterlab-r-errors) |
 | Notifications | jupyter.notifications | [jupyterlab-r-notifications](https://github.com/r-jupyter/jupyterlab-r-notifications) |
 | Items in the status bar | jupyter.statusbar | [jupyterlab-r-statusbar](https://github.com/r-jupyter/jupyterlab-r-statusbar) |
 

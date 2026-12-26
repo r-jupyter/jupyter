@@ -97,6 +97,4 @@ https://paon.science/jupyter/, built by pkgdown with the r-jupyter
 template, [jupyter.pkgdown](https://github.com/r-jupyter/jupyter.pkgdown),
 and published by the pkgdown workflow from main. `_pkgdown.yml` holds only
 what is this package's own: its URL, reference sections and articles.
-`vignettes/articles/errors.Rmd` documents the Errors feature, until
-jupyter.errors has a site; its screenshots come from jupyterlab-r-errors'
-`docs/images/`.
+The articles about a feature are on the site of its package.
