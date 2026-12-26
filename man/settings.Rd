@@ -68,10 +68,10 @@ from. It shares them with kernels by saying so in that schema:
 The settings of other extensions stay out of reach: they may hold secrets,
 and a kernel may run on another computer.
 
-The frontend shares settings through the
-\href{https://github.com/r-jupyter/jupyterlab-frontend-capabilities}{jupyterlab-frontend-capabilities}
-extension, when it connects to the kernel, and again when they change.
-Without it, as in a terminal or a headless run, there are no settings:
+The frontend shares settings when it connects to the kernel, and again when
+they change. In JupyterLab, an extension that shares its settings does, as
+\href{https://github.com/r-jupyter/jupyterlab-r-progress}{jupyterlab-r-progress},
+for all those that say so. Without one, as in a terminal or a headless run, there are no settings:
 \code{settings_get()} returns \code{default}, and observers aren't called.
 
 R hears from the frontend between cells only:

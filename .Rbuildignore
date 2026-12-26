@@ -2,6 +2,7 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.md$
+^PROTOCOL\.md$
 ^AGENTS\.md$
 ^CLAUDE\.md$
 ^air\.toml$

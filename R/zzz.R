@@ -193,7 +193,7 @@ notebook_lines <- function(x) {
   ok <- is_working(status)
   list(
     working = status[ok, ],
-    others = feature_lines(status[!ok, ], length(x$state$frontends)),
+    others = feature_lines(status[!ok, ]),
     hint = if (!all(ok)) {
       line(
         "info",

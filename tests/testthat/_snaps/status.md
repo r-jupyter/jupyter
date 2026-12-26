@@ -5,7 +5,7 @@
     Output
       i jupyterlab-r-display needs a newer jupyter.display
     Code
-      cli::cat_line(text_line(feature_lines(status, 1L)[[1]]))
+      cli::cat_line(text_line(feature_lines(status)[[1]]))
     Output
       i Rich display: jupyterlab-r-display speaks protocol 2, and jupyter.display protocol 1. Update jupyter.display.
 
@@ -16,7 +16,7 @@
     Output
       -- Kernel ----------------------------------------------------------------------
       v R is running in the xeus-r kernel.
-      v 1 frontend connection said what it supports.
+      v The frontend said what it supports.
       -- Frontends -------------------------------------------------------------------
       * r-jupyter.errors protocol 1
       * r-jupyter.frontend-capabilities protocol 1

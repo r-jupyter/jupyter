@@ -1,7 +1,6 @@
 # A feature is what a notebook can do with r-jupyter, such as notifications.
 # R sends it, through a package, and a frontend extension shows it. The
-# extension announces a capability through jupyterlab-frontend-capabilities,
-# with the versions of its protocol, and the kernel receives the
+# extension announces a capability, with the versions of its protocol, and the kernel receives the
 # announcement (see hera::frontend_has()).
 #
 # A package declares the feature it provides in its DESCRIPTION, so any

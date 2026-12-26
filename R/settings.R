@@ -26,10 +26,10 @@
 #' The settings of other extensions stay out of reach: they may hold secrets,
 #' and a kernel may run on another computer.
 #'
-#' The frontend shares settings through the
-#' [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities)
-#' extension, when it connects to the kernel, and again when they change.
-#' Without it, as in a terminal or a headless run, there are no settings:
+#' The frontend shares settings when it connects to the kernel, and again when
+#' they change. In JupyterLab, an extension that shares its settings does, as
+#' [jupyterlab-r-progress](https://github.com/r-jupyter/jupyterlab-r-progress),
+#' for all those that say so. Without one, as in a terminal or a headless run, there are no settings:
 #' `settings_get()` returns `default`, and observers aren't called.
 #'
 #' R hears from the frontend between cells only:
@@ -80,8 +80,7 @@
 #' @name settings
 NULL
 
-# The protocol is documented with the extension, in the PROTOCOL.md of
-# jupyterlab-frontend-capabilities. Settings come with what the frontend
+# The protocol is documented in PROTOCOL.md. Settings come with what the frontend
 # announces: the kernel has them before the first cell runs, and nothing waits.
 # Changes go the other way, each on a comm of its own.
 settings_target <- "r-jupyter.settings"
@@ -328,7 +327,7 @@ settings_request <- function(request, call = rlang::caller_env()) {
     cli::cli_abort(
       c(
         "No frontend shares its settings with this kernel.",
-        i = "JupyterLab does with the {.pkg jupyterlab-frontend-capabilities} extension, once it is connected."
+        i = "JupyterLab does, once it is connected, with an extension that shares its settings."
       ),
       call = call
     )

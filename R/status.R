@@ -1,5 +1,6 @@
 # What the kernel knows about the current notebook: whether R runs in
-# xeus-r, and what each frontend connection announced.
+# xeus-r, and the announcements of frontends. Each extension makes its own, so
+# their number isn't the number of frontends.
 notebook_state <- function() {
   in_kernel <- hera::is_xeusr()
   list(
@@ -10,7 +11,7 @@ notebook_state <- function() {
   )
 }
 
-# The versions of a capability's protocol that a connection announced.
+# The versions of a capability's protocol in an announcement.
 announced_protocols <- function(announced, capability) {
   protocols <- unlist(announced[[capability]]$protocols)
   if (!is.numeric(protocols)) {
@@ -24,7 +25,7 @@ announced_protocols <- function(announced, capability) {
 # - version: the version of its package, NA if it isn't installed.
 # - announced: the versions of the protocol that frontends announced, as
 #   "1, 2", NA when none did.
-# - connections: how many connections announced a version that R speaks.
+# - connections: how many announcements have a version that R speaks.
 # - status:
 #   - "ok": R and at least one frontend speak a common protocol.
 #   - "no_package": its R package isn't installed.
@@ -95,13 +96,11 @@ feature_source <- function(package, version) {
 }
 
 # A line for each feature, for jupyter_sitrep() and the startup message.
-feature_lines <- function(status, connections_total) {
-  lapply(seq_len(nrow(status)), function(i) {
-    feature_line(as.list(status[i, ]), connections_total)
-  })
+feature_lines <- function(status) {
+  lapply(seq_len(nrow(status)), function(i) feature_line(as.list(status[i, ])))
 }
 
-feature_line <- function(row, connections_total) {
+feature_line <- function(row) {
   source <- feature_source(row$package, row$version)
   parts <- switch(
     row$status,
@@ -111,14 +110,7 @@ feature_line <- function(row, connections_total) {
       list(
         " \u00b7 ",
         protocol_text(common_protocols(row$protocols, row$announced))
-      ),
-      if (row$connections < connections_total) {
-        list(sprintf(
-          ", in %d of %d connections",
-          row$connections,
-          connections_total
-        ))
-      }
+      )
     ),
     no_package = list(
       "error",
@@ -178,9 +170,8 @@ protocol_text <- function(protocols) {
   )
 }
 
-# One line per capability that a frontend connection announced, with its
-# protocols, also those that no feature declares, and in how many
-# connections when not in all.
+# One line per capability that was announced, with its protocols, also those
+# that no feature declares.
 frontend_lines <- function(state) {
   frontends <- state$frontends
   if (!state$in_kernel || length(frontends) == 0L) {
@@ -190,14 +181,6 @@ frontend_lines <- function(state) {
   lapply(capabilities, function(capability) {
     per_connection <- lapply(frontends, announced_protocols, capability)
     protocols <- sort(unique(unlist(per_connection, use.names = FALSE)))
-    connections <- sum(lengths(per_connection) > 0L)
-    parts <- list("neutral", code(capability), " ", protocol_text(protocols))
-    if (connections < length(frontends)) {
-      parts <- c(
-        parts,
-        sprintf(", in %d of %d connections", connections, length(frontends))
-      )
-    }
-    do.call(line, parts)
+    line("neutral", code(capability), " ", protocol_text(protocols))
   })
 }

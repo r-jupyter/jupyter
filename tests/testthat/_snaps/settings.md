@@ -5,7 +5,7 @@
     Condition
       Error in `settings_set()`:
       ! No frontend shares its settings with this kernel.
-      i JupyterLab does with the jupyterlab-frontend-capabilities extension, once it is connected.
+      i JupyterLab does, once it is connected, with an extension that shares its settings.
 
 # arguments are checked
 

@@ -59,8 +59,7 @@ feature, and shows errors from R: `last_error()` shows the last error again,
 and `show_error()` one that code caught.
 
 `jupyter_sitrep()` reports Errors as working when the kernel is xeus-r and
-JupyterLab announces `r-jupyter.errors` through
-[jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities).
+JupyterLab announces `r-jupyter.errors`, as the extension does.
 
 ## Without the extension
 
