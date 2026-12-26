@@ -27,8 +27,7 @@ reference:
       - jupyter_packages
       - jupyter_conflicts
 
-articles:
-  - title: Features
-    navbar: Features
-    contents:
-      - articles/errors
+# Articles that moved to the site of the package they are about. The targets are
+# relative, as pkgdown puts the url of this site before them.
+redirects:
+  - ["articles/errors.html", "../jupyter.errors/articles/errors.html"]
