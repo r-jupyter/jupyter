@@ -6,17 +6,15 @@
 #' JupyterLab runs. `jupyter_sitrep()` checks both, and says how to install
 #' what is missing:
 #'
-#' * **The kernel**: whether R runs in the xeus-r kernel, and how many
-#'   frontend connections said what they support. A notebook and a console
-#'   on the same kernel are two connections, and so are two browser pages.
+#' * **The kernel**: whether R runs in the xeus-r kernel, and whether a
+#'   frontend said what it supports.
 #' * **The packages** that `library(jupyter)` attaches, with their versions.
 #' * **The features**: for each, whether its R package is installed, and
 #'   whether a frontend announced its extension, with a version of its
 #'   protocol that R speaks.
 #'
-#' Frontends announce what they support through the
-#' [jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities)
-#' extension. Without it, and in headless runs such as with papermill or
+#' The extensions of r-jupyter announce what they support. Without any, and in
+#' headless runs such as with papermill or
 #' nbconvert, the kernel can't know which extensions are installed.
 #' Announcements arrive between cells: right after a restart, run
 #' `jupyter_sitrep()` again in a new cell.
@@ -62,8 +60,8 @@
 #'   * `version`: the version of the installed package, `NA` if it isn't
 #'     installed.
 #'   * `announced`: the versions that frontends announced, `NA` if none did.
-#'   * `connections`: how many connections announced a version that R
-#'     speaks.
+#'   * `connections`: how many times a version that R speaks is announced:
+#'     by each browser page, and each connection to the kernel.
 #'   * `status`: `"ok"`, `"optional"` (a feature that works without its
 #'     optional extension, which isn't there), or what is missing:
 #'     `"no_package"`, `"no_extension"`, `"protocol"` (no common version),
@@ -125,11 +123,7 @@ format.jupyter_sitrep <- function(x, ...) {
     text_rule("Packages"),
     package_lines(attr(x, "packages")),
     text_rule("Features"),
-    vapply(
-      feature_lines(x, length(state$frontends)),
-      text_line,
-      character(1)
-    ),
+    vapply(feature_lines(x), text_line, character(1)),
     install_text(install)
   )
 }
@@ -161,11 +155,7 @@ sitrep_html <- function(x) {
       "</div>"
     ),
     html_heading("Features"),
-    vapply(
-      feature_lines(x, length(state$frontends)),
-      html_line,
-      character(1)
-    ),
+    vapply(feature_lines(x), html_line, character(1)),
     install_html(install_commands(x))
   )
 }
@@ -195,7 +185,6 @@ mime_bundle.jupyter_sitrep <- function(
 }
 
 kernel_lines <- function(state) {
-  n <- length(state$frontends)
   if (!state$in_kernel) {
     return(list(line(
       "error",
@@ -214,23 +203,15 @@ kernel_lines <- function(state) {
   }
   list(
     running,
-    if (n == 0L) {
+    if (length(state$frontends) == 0L) {
       line(
         "info",
-        "No frontend has said what it supports. JupyterLab does with the ",
-        code("jupyterlab-frontend-capabilities"),
-        " extension, after the first cell that runs once it is connected."
+        "No frontend has said what it supports. JupyterLab does with an ",
+        "extension of r-jupyter, after the first cell that runs once it is ",
+        "connected."
       )
     } else {
-      line(
-        "ok",
-        sprintf(
-          "%d frontend connection%s said what %s.",
-          n,
-          if (n == 1L) "" else "s",
-          if (n == 1L) "it supports" else "they support"
-        )
-      )
+      line("ok", "The frontend said what it supports.")
     }
   )
 }

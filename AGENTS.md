@@ -72,9 +72,8 @@ checks it.
   `Config/jupyter/setup`. jupyter passes the setting on without looking at it.
 - Settings belong to the extensions, which declare them in their schema, and to
   the user, who changes them in JupyterLab's Settings Editor: jupyter names no
-  plugin and no option, and has no UI for them. The protocol is in the
-  [PROTOCOL.md](https://github.com/r-jupyter/jupyterlab-frontend-capabilities/blob/main/PROTOCOL.md)
-  of jupyterlab-frontend-capabilities.
+  plugin and no option, and has no UI for them. The protocol is in
+  `PROTOCOL.md`, and jupyterlab-r-progress implements the frontend's side.
 - Settings go to options, never the other way: only `settings_set()` and
   `settings_reset()` change what the user saved. An option that the session set
   is left alone.

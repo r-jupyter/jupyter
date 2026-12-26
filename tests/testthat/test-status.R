@@ -92,7 +92,7 @@ test_that("an optional extension that doesn't work leaves the feature working", 
   table <- new_features_table(status)
   expect_snapshot({
     cli::cat_line(text_line(extension_lines(table)[[1]]))
-    cli::cat_line(text_line(feature_lines(status, 1L)[[1]]))
+    cli::cat_line(text_line(feature_lines(status)[[1]]))
   })
 })
 

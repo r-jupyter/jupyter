@@ -16,8 +16,8 @@ A data frame with a row for each feature, of class
 \item \code{version}: the version of the installed package, \code{NA} if it isn't
 installed.
 \item \code{announced}: the versions that frontends announced, \code{NA} if none did.
-\item \code{connections}: how many connections announced a version that R
-speaks.
+\item \code{connections}: how many times a version that R speaks is announced:
+by each browser page, and each connection to the kernel.
 \item \code{status}: \code{"ok"}, \code{"optional"} (a feature that works without its
 optional extension, which isn't there), or what is missing:
 \code{"no_package"}, \code{"no_extension"}, \code{"protocol"} (no common version),
@@ -31,18 +31,16 @@ package, where R runs, and an extension where
 JupyterLab runs. \code{jupyter_sitrep()} checks both, and says how to install
 what is missing:
 \itemize{
-\item \strong{The kernel}: whether R runs in the xeus-r kernel, and how many
-frontend connections said what they support. A notebook and a console
-on the same kernel are two connections, and so are two browser pages.
+\item \strong{The kernel}: whether R runs in the xeus-r kernel, and whether a
+frontend said what it supports.
 \item \strong{The packages} that \code{library(jupyter)} attaches, with their versions.
 \item \strong{The features}: for each, whether its R package is installed, and
 whether a frontend announced its extension, with a version of its
 protocol that R speaks.
 }
 
-Frontends announce what they support through the
-\href{https://github.com/r-jupyter/jupyterlab-frontend-capabilities}{jupyterlab-frontend-capabilities}
-extension. Without it, and in headless runs such as with papermill or
+The extensions of r-jupyter announce what they support. Without any, and in
+headless runs such as with papermill or
 nbconvert, the kernel can't know which extensions are installed.
 Announcements arrive between cells: right after a restart, run
 \code{jupyter_sitrep()} again in a new cell.

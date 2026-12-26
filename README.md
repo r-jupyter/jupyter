@@ -98,9 +98,8 @@ Each feature needs two pieces: an R package where the kernel runs, and an
 extension where JupyterLab runs, often a different environment. A missing
 extension fails quietly: a status item that never shows, for example.
 
-The kernel knows what R has, and through
-[jupyterlab-frontend-capabilities](https://github.com/r-jupyter/jupyterlab-frontend-capabilities),
-what the frontend has. So `library(jupyter)` says what works in the notebook:
+The kernel knows what R has, and the extensions tell it what the frontend
+has. So `library(jupyter)` says what works in the notebook:
 
 ![library(jupyter) in JupyterLab: the peacock of r-jupyter, and errors, notifications and the status bar working](man/figures/startup.png)
 
@@ -160,6 +159,9 @@ line in the schema that declares them:
 "r-jupyter.settings": true
 ```
 
+jupyterlab-r-progress shares them, for every extension that says so. The
+protocol is in [PROTOCOL.md](https://github.com/r-jupyter/jupyter/blob/main/PROTOCOL.md).
+
 ## Features of other packages
 
 Any package can declare the feature it provides, in its DESCRIPTION. When it
@@ -172,8 +174,9 @@ Config/jupyter/protocols: 1
 Config/jupyter/extension: jupyterlab-r-statusbar
 ```
 
-The capability is the name the extension announces through
-jupyterlab-frontend-capabilities, with the versions of its protocol.
+The capability is the name the extension announces, with the versions of its
+protocol, by the
+[frontend capabilities protocol](https://github.com/r-jupyter/hera/blob/main/PROTOCOL.md).
 
 A feature that works without its extension, which only adds to it, declares
 the extension as optional:
