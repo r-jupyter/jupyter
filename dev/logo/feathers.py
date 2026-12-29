@@ -121,6 +121,14 @@ def conflicted():
     return (feather(140, 404, 36, 320, 2.7, 52) +
             feather(380, 404, -36, 320, 2.7, 52, rim="#a83a12", leaf=ORANGE, ring="#ffd9a8"))
 
+def variables():
+    """A variable, opened on those it contains."""
+    out = [f'<path d="M166,190 V344 a18,18 0 0 0 18,18 H222 M166,244 a18,18 0 0 0 18,18 H222" fill="none" stroke="{GOLD}" stroke-width="10"/>',
+           eye(166, 156, 0, 2.6), line(252, 156, 400, 156, "#d5f3e4", 19)]
+    for y, x, k in ((262, 424, {}), (362, 386, dict(rim="#a83a12", leaf=ORANGE, ring="#ffd9a8"))):
+        out += [eye(248, y, 0, 1.8, **k), line(312, y, x, y, SKY, 17, 0.55)]
+    return "".join(out)
+
 def play(x, y, r, corner, fill):
     """A play button: a triangle that points right, with round corners."""
     r -= corner
@@ -132,7 +140,7 @@ def run():
     rings = ((152, 44, GOLD2), (132, 38, TEAL), (96, 28, GOLD), (84, 25, BLUE), (48, 14, NAVY))
     return "".join(play(240, 238, r, c, fill) for r, c, fill in rings)
 
-FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, run]
+FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, variables, run]
 
 def outline(text, size, x, y, fill, gap):
     """A text as outlines: its width, and its path."""
