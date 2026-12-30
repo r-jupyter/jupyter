@@ -157,7 +157,7 @@ features_hints <- function(x) {
       list(line(
         "info",
         "See ",
-        code("jupyter_sitrep()"),
+        run_code("jupyter_sitrep()"),
         " to install what is missing."
       ))
     }

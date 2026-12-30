@@ -185,7 +185,7 @@ notebook_lines <- function(x) {
     return(list(line(
       "info",
       "The frontend hasn't said what it supports yet: see ",
-      code("jupyter_sitrep()"),
+      run_code("jupyter_sitrep()"),
       "."
     )))
   }
@@ -198,7 +198,7 @@ notebook_lines <- function(x) {
       line(
         "info",
         "See ",
-        code("jupyter_sitrep()"),
+        run_code("jupyter_sitrep()"),
         " to install what is missing."
       )
     }
