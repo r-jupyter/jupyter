@@ -30,6 +30,7 @@ Imports:
 Suggests:
     callr,
     jsonlite,
+    jupyter.run,
     testthat (>= 3.0.0),
     withr
 Remotes:
@@ -37,6 +38,7 @@ Remotes:
     r-jupyter/jupyter.display,
     r-jupyter/jupyter.errors,
     r-jupyter/jupyter.notifications,
+    r-jupyter/jupyter.run,
     r-jupyter/jupyter.statusbar
 Config/Needs/website: r-jupyter/jupyter.pkgdown
 Config/testthat/edition: 3

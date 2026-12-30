@@ -6,6 +6,35 @@ code <- function(x) structure(as.character(x), class = "jupyter_code")
 
 is_code <- function(x) inherits(x, "jupyter_code")
 
+# Code of this package that a click runs, where the frontend can: see
+# html_code().
+run_code <- function(x) {
+  structure(
+    as.character(x),
+    run = paste0("jupyter::", x),
+    class = "jupyter_code"
+  )
+}
+
+# Code in HTML. jupyter.run makes the link, and only for a frontend that handles
+# it. The code is qualified, as jupyter may not be attached.
+html_code <- function(x) {
+  html <- html_escape(x)
+  run <- attr(x, "run")
+  if (!is.null(run) && can_run_links()) {
+    html <- as.character(jupyter.run::run_link(run, text = as.character(x)))
+  }
+  paste0("<code style=\"white-space: nowrap;\">", html, "</code>")
+}
+
+can_run_links <- function() {
+  rlang::is_installed("jupyter.run") &&
+    tryCatch(
+      hera::frontend_has("r-jupyter.run", protocol = 1L),
+      error = function(cnd) FALSE
+    )
+}
+
 # A line: its kind, one of "ok", "error", "info" or "neutral", and its
 # parts.
 line <- function(kind, ...) {
@@ -29,11 +58,7 @@ html_parts <- function(parts) {
       parts,
       function(part) {
         if (is_code(part)) {
-          paste0(
-            "<code style=\"white-space: nowrap;\">",
-            html_escape(part),
-            "</code>"
-          )
+          html_code(part)
         } else {
           html_escape(part)
         }
