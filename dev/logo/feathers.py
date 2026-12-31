@@ -140,7 +140,20 @@ def run():
     rings = ((152, 44, GOLD2), (132, 38, TEAL), (96, 28, GOLD), (84, 25, BLUE), (48, 14, NAVY))
     return "".join(play(240, 238, r, c, fill) for r, c, fill in rings)
 
-FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, variables, run]
+def completion():
+    """Half an eye is typed: after the cursor, the rest is suggested."""
+    x, y, s = 260, 236, 5
+    out = [f'<clipPath id="typed"><rect width="{x - 16}" height="{H}"/></clipPath><g clip-path="url(#typed)">{eye(x, y, 0, s)}</g>',
+           f'<g fill="none" stroke="{MINT}" stroke-width="10" opacity="0.6">']
+    for cy, rx, ry, dash in ((0, 20, 25, ' stroke-dasharray="21 17"'), (3, 12, 15, ""), (5.5, 6, 7.5, "")):
+        t = math.asin(16 / (rx * s))
+        x0, dy = x + 16, ry * s * math.cos(t)
+        out.append(f'<path d="M{x0},{y + cy * s - dy:.1f} A{rx * s:g},{ry * s:g} 0 0 1 {x0},{y + cy * s + dy:.1f}"{dash}/>')
+    out.append(f'</g><path d="M236,88 Q260,88 260,108 V366 Q260,386 236,386 M284,88 Q260,88 260,108 M284,386 Q260,386 260,366" '
+               f'fill="none" stroke="{ORANGE}" stroke-width="14" stroke-linecap="round"/>')
+    return "".join(out)
+
+FEATURES = [jupyter, display, errors, notifications, statusbar, progress, htmlwidgets, widgets, conflicted, variables, run, completion]
 
 def outline(text, size, x, y, fill, gap):
     """A text as outlines: its width, and its path."""
