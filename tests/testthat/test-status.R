@@ -85,7 +85,7 @@ test_that("an optional extension that doesn't work leaves the feature working", 
   expect_false(is_working(feature_status(feature(required = TRUE))))
 
   # Nothing to install: the extension needs an update, said as information.
-  expect_null(install_commands(status)$python)
+  expect_null(install_commands(status)$pixi)
   hints <- features_hints(new_features_table(status))
   hints <- vapply(hints, text_line, character(1))
   expect_false(any(grepl("install what is missing", hints, fixed = TRUE)))
@@ -111,7 +111,7 @@ test_that("an optional extension is mentioned, never as an error", {
 
   sitrep <- jupyter_sitrep()
   expect_snapshot(print(sitrep))
-  expect_null(install_commands(sitrep)$python)
+  expect_null(install_commands(sitrep)$pixi)
 
   expect_snapshot(print(features()))
 })

@@ -38,6 +38,31 @@ test_that("missing packages are installed with pak", {
   expect_snapshot(cli::cat_line(install_text(install_commands(status))))
 })
 
+test_that("extensions are installed and updated by name, from conda-forge", {
+  status <- feature_status(rbind(
+    feature(extension = "jupyterlab-r-one"),
+    feature(extension = "jupyterlab-r-two"),
+    feature(extension = "jupyterlab-r-old", protocols = 2L)
+  ))
+  status$status <- c("no_extension", "no_extension", "protocol")
+  status$announced <- c(NA, NA, "1")
+  install <- install_commands(status)
+  expect_identical(
+    install$pixi,
+    c(
+      "pixi add jupyterlab-r-one jupyterlab-r-two",
+      "pixi upgrade jupyterlab-r-old"
+    )
+  )
+  expect_identical(
+    install$conda,
+    c(
+      "conda install -c conda-forge jupyterlab-r-one jupyterlab-r-two",
+      "conda update -c conda-forge jupyterlab-r-old"
+    )
+  )
+})
+
 test_that("in a notebook, the sitrep is HTML", {
   local_versions()
   local_mocked_bindings(package_features = function(installed) {

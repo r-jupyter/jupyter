@@ -39,8 +39,8 @@
 #'   comm target or MIME type of its protocol.
 #' * `protocols`: the versions of the protocol the package speaks,
 #'   separated by commas.
-#' * `extension`: the name of the extension's Python package, which
-#'   installs it.
+#' * `extension`: the name of the package that installs the extension, on
+#'   conda-forge.
 #'
 #' A feature that works without its extension, which only adds to it,
 #' declares the extension as optional:
@@ -246,21 +246,21 @@ install_commands <- function(status) {
     )
   }
 
-  extensions <- status$extension[
-    status$status == "no_extension" | is_behind("extension")
-  ]
+  missing <- status$extension[status$status == "no_extension"]
+  outdated <- status$extension[is_behind("extension")]
   packages <- status$package[
     status$status == "no_package" | is_behind("package")
   ]
 
   list(
-    python = if (length(extensions)) {
-      # Several extensions: all of them, with the metapackage.
-      paste(
-        "pip install --upgrade",
-        if (length(extensions) > 1L) "jupyterlab-r" else extensions
-      )
-    },
+    pixi = c(
+      extension_command("pixi add", missing),
+      extension_command("pixi upgrade", outdated)
+    ),
+    conda = c(
+      extension_command("conda install -c conda-forge", missing),
+      extension_command("conda update -c conda-forge", outdated)
+    ),
     r = if (length(packages)) {
       remotes <- ifelse(
         packages %in% core,
@@ -272,16 +272,25 @@ install_commands <- function(status) {
   )
 }
 
+# Extensions come from conda-forge, by their names.
+extension_command <- function(command, extensions) {
+  if (length(extensions)) {
+    paste(c(command, unique(extensions)), collapse = " ")
+  }
+}
+
 install_text <- function(install) {
-  if (is.null(install$python) && is.null(install$r)) {
+  if (is.null(install$pixi) && is.null(install$r)) {
     return(character())
   }
   c(
     text_rule("To complete"),
-    if (!is.null(install$python)) {
+    if (!is.null(install$pixi)) {
       c(
         "Where JupyterLab runs, then reload the page:",
-        paste0("  ", install$python)
+        paste0("  ", install$pixi),
+        "or, with conda:",
+        paste0("  ", install$conda)
       )
     },
     if (!is.null(install$r)) c("In R:", paste0("  ", install$r))
@@ -289,15 +298,17 @@ install_text <- function(install) {
 }
 
 install_html <- function(install) {
-  if (is.null(install$python) && is.null(install$r)) {
+  if (is.null(install$pixi) && is.null(install$r)) {
     return(character())
   }
   c(
     html_heading("To complete"),
-    if (!is.null(install$python)) {
+    if (!is.null(install$pixi)) {
       c(
         "<div>Where JupyterLab runs, then reload the page:</div>",
-        html_pre(install$python)
+        html_pre(install$pixi),
+        "<div>or, with conda:</div>",
+        html_pre(install$conda)
       )
     },
     if (!is.null(install$r)) c("<div>In R:</div>", html_pre(install$r))

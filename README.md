@@ -26,8 +26,7 @@ attaches:
 - [jupyter.statusbar](https://github.com/r-jupyter/jupyter.statusbar): items
   in the status bar, with `status_item()`.
 
-Its core features, whose extensions
-[jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r) installs:
+Its core features, and their extensions:
 
 | Feature | Where R has it | JupyterLab extension |
 | --- | --- | --- |
@@ -205,15 +204,22 @@ Config/jupyter/setup: use_progress
 pak::pak("r-jupyter/jupyter")
 ```
 
-and, where JupyterLab runs, the extensions, with
-[jupyterlab-r](https://github.com/r-jupyter/jupyterlab-r):
+It needs the xeus-r kernel 1.0.0 or later. The kernel, JupyterLab and the
+extensions are on conda-forge. With [Pixi](https://pixi.sh), in a project that
+uses conda-forge:
 
-```sh
-pip install jupyterlab-r
+```bash
+pixi add xeus-r jupyterlab jupyterlab-r-errors jupyterlab-r-notifications jupyterlab-r-statusbar jupyterlab-r-display
 ```
 
-None of them is released yet: they need the xeus-r kernel 1.0.0 or later. To
-try them from their main branches, see
+or with conda:
+
+```bash
+conda install -c conda-forge xeus-r jupyterlab jupyterlab-r-errors jupyterlab-r-notifications jupyterlab-r-statusbar jupyterlab-r-display
+```
+
+The last extension is optional: it adds a panel for the options of
+jupyter.display. To try all this from the main branches, see
 [r-jupyter/preview](https://github.com/r-jupyter/preview).
 
 The design is in

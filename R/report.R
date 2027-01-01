@@ -90,10 +90,12 @@ html_colours <- c(
   neutral = "var(--jp-ui-font-color2, #757575)"
 )
 
+# With U+FE0E, which asks for text: on macOS, JupyterLab's fonts would show
+# them as emoji, which ignore the colour.
 html_symbols <- c(
-  ok = "\u2714",
-  error = "\u2716",
-  info = "\u2139",
+  ok = "\u2714\ufe0e",
+  error = "\u2716\ufe0e",
+  info = "\u2139\ufe0e",
   neutral = "\u2022"
 )
 

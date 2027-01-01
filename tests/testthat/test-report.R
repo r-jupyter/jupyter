@@ -17,3 +17,9 @@ test_that("jupyter_sitrep() is a link where the frontend runs links", {
   # Other code isn't.
   expect_no_match(html_parts(list(code("setup()"))), "<a")
 })
+
+test_that("symbols in HTML ask to be shown as text, not as emoji", {
+  for (kind in c("ok", "error", "info")) {
+    expect_match(html_icon(kind), "\ufe0e</span>", fixed = TRUE)
+  }
+})

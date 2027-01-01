@@ -65,8 +65,8 @@ Config/jupyter/extension: jupyterlab-r-statusbar
 comm target or MIME type of its protocol.
 \item \code{protocols}: the versions of the protocol the package speaks,
 separated by commas.
-\item \code{extension}: the name of the extension's Python package, which
-installs it.
+\item \code{extension}: the name of the package that installs the extension, on
+conda-forge.
 }
 
 A feature that works without its extension, which only adds to it,
