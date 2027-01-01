@@ -63,7 +63,7 @@ turns conflicts on: it attaches
 [jupyter.conflicted](https://github.com/r-jupyter/jupyter.conflicted)
 too, and says which features are core and which are additional:
 
-![jupyter::setup("conflicted") in JupyterLab: errors, notifications and the status bar as core features, and conflicts as an additional one](man/figures/setup.png)
+![jupyter::setup("conflicted") in JupyterLab: errors, notifications, rich display and the status bar as core features, and conflicts as an additional one](man/figures/setup.png)
 
 A feature can take a setting, by name:
 
@@ -101,7 +101,7 @@ extension fails quietly: a status item that never shows, for example.
 The kernel knows what R has, and the extensions tell it what the frontend
 has. So `library(jupyter)` says what works in the notebook:
 
-![library(jupyter) in JupyterLab: the peacock of r-jupyter, and errors, notifications and the status bar working](man/figures/startup.png)
+![library(jupyter) in JupyterLab: the peacock of r-jupyter, and errors, notifications, rich display and the status bar working](man/figures/startup.png)
 
 and `jupyter_sitrep()` details each feature, and says how to install what
 is missing, here nothing:
